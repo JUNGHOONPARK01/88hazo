@@ -1,0 +1,272 @@
+﻿id,situation,track,brand,model,width_grade,std_width_260,len_offset_mm,upper_flex,min_size,max_size,best_arch,popularity,price_krw,data_source,desc
+101,daily,popular,Nike,Air Force 1 '07,D,102,0,low,200,320,일반 아치|높은 아치,98,139000,조원 실측 및 KS 규격,내부 공간이 무난한 대표 데일리 스니커즈이나 천연가죽 갑피가 단단함
+102,daily,popular,Nike,Dunk Low Retro,D,100.5,5,low,200,320,일반 아치,95,139000,RunRepeat Lab 및 KS 규격,에어포스 1보다 발등이 낮고 앞코가 좁게 설계된 로우탑 스니커즈
+103,daily,popular,New Balance,530 (MR530SG),E,103.5,0,high,200,310,일반 아치|낮은 아치,98,119000,조원 실측 및 KS 규격,유연한 오픈 메쉬 갑피를 사용해 발볼 압박이 적고 통기성이 우수함
+104,daily,popular,Adidas,Samba OG,B,98.5,5,medium,200,310,일반 아치,96,139000,RunRepeat Lab 및 KS 규격,날렵한 실루엣의 로우프로파일 단화로 토박스가 좁고 발등이 낮음
+105,daily,wide_comfort,New Balance,993 Made in USA (2E),2E,106.5,0,medium,220,320,낮은 아치|일반 아치|높은 아치,97,289000,RunRepeat Lab 및 KS 규격,넉넉한 2E 와이드 족형과 단단한 아치 지지력을 갖춘 발볼 특화 모델
+106,daily,wide_comfort,Asics,Gel-Kayano 14,E,103.5,5,high,200,320,낮은 아치|일반 아치,96,179000,조원 실측 및 KS 규격,과내전 방지 트러스틱 지지대가 발 안쪽 아치를 받쳐주는 안정화 기반 스니커즈
+107,daily,wide_comfort,New Balance,2002R (ML2002RC),E,104,5,medium,200,320,일반 아치|낮은 아치,94,169000,RunRepeat Lab 및 KS 규격,부드러운 스웨이드·메쉬 어퍼와 충격 흡수 N-ergy 미드솔 적용
+108,daily,wide_comfort,Asics,Jog 100S (2E Wide),2E,105.5,0,high,200,310,낮은 아치|일반 아치,92,79000,조원 실측 및 KS 규격,넓은 2E 발볼과 탄탄한 아치 지지력을 7만 원대에 제공하는 최고 가성비 데일리화
+109,daily,popular,Nike,Air Max 90,D,101,0,medium,200,320,일반 아치|높은 아치,95,189000,KS K 3405 규격 및 제조사 족형 매핑,에어 유닛 쿠셔닝과 두툼한 아웃솔이 특징인 클래식 에어맥스 데일리화
+110,daily,popular,Nike,Air Jordan 1 Low,D,100,5,low,200,320,일반 아치|높은 아치,96,149000,KS K 3405 규격 및 제조사 족형 매핑,가죽 갑피가 단단하고 앞코가 좁은 편인 로우탑 농구 헤리티지 스니커즈
+111,daily,popular,Nike,Cortez,B,98,5,medium,200,320,일반 아치,88,119000,KS K 3405 규격 및 제조사 족형 매핑,얇은 갑피와 납작한 미드솔의 70년대 러닝 헤리티지 단화로 폭이 좁은 편
+112,daily,popular,Nike,Vomero 5,D,101.5,0,high,200,320,일반 아치|낮은 아치,97,179000,KS K 3405 규격 및 제조사 족형 매핑,메쉬와 합성 오버레이가 겹쳐진 2000년대 러닝 감성의 쿠셔닝 좋은 스니커즈
+113,daily,popular,Nike,Court Vision Low Next Nature,D,100.5,0,low,200,320,일반 아치,90,99000,KS K 3405 규격 및 제조사 족형 매핑,농구 코트 감성의 합성가죽 로우탑으로 가격 부담이 적은 입문용 스니커즈
+114,daily,popular,Adidas,Gazelle,B,98,5,medium,200,320,일반 아치,94,129000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드 갑피의 슬림한 복고 단화로 토박스가 좁고 발등이 낮은 편
+115,daily,popular,Adidas,Campus 00s,C,99,0,medium,200,320,일반 아치,95,139000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 스웨이드 갑피와 넓은 혀가 특징인 90년대 스타일 단화
+116,daily,popular,Adidas,Handball Spezial,B,98,5,medium,200,320,일반 아치,93,139000,KS K 3405 규격 및 제조사 족형 매핑,슬림한 스웨이드 갑피의 핸드볼 헤리티지 단화로 발볼이 좁은 편
+117,daily,popular,Adidas,Ultraboost 5,D,101.5,0,high,200,320,일반 아치|높은 아치,90,239000,KS K 3405 규격 및 제조사 족형 매핑,부스트 쿠셔닝과 니트 갑피로 발을 감싸주는 데일리·러닝 겸용 모델
+118,daily,popular,New Balance,574,D,101.5,0,medium,200,320,일반 아치|낮은 아치,96,119000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드·메쉬 콤비 갑피와 ENCAP 미드솔의 대표 클래식 라이프스타일화
+119,daily,popular,New Balance,327,D,101,0,medium,200,320,일반 아치,94,129000,KS K 3405 규격 및 제조사 족형 매핑,큼직한 N 로고와 복고 러닝 실루엣이 특징인 데일리 스니커즈
+120,daily,popular,New Balance,550,D,101.5,0,low,200,320,일반 아치,95,139000,KS K 3405 규격 및 제조사 족형 매핑,가죽 갑피의 80년대 농구화 감성 로우탑으로 갑피가 단단한 편
+121,daily,popular,New Balance,9060,D,102,0,high,200,320,일반 아치|낮은 아치,96,189000,KS K 3405 규격 및 제조사 족형 매핑,겹겹이 레이어드된 메쉬·스웨이드 갑피와 두툼한 미드솔의 청키 스니커즈
+122,daily,popular,New Balance,1906R,D,102,0,medium,200,320,낮은 아치|일반 아치,92,189000,KS K 3405 규격 및 제조사 족형 매핑,메탈릭 메쉬 갑피와 안정적인 미드솔을 갖춘 복고 러닝 스타일 스니커즈
+123,daily,popular,New Balance,480,D,100.5,0,low,200,320,일반 아치,88,119000,KS K 3405 규격 및 제조사 족형 매핑,80년대 코트화 디자인을 살린 가죽 로우탑으로 깔끔한 룩 연출에 적합
+124,daily,popular,Asics,Gel-1130,D,101,0,medium,200,320,일반 아치|높은 아치,95,139000,KS K 3405 규격 및 제조사 족형 매핑,메쉬와 합성 오버레이가 조합된 2000년대 러닝 감성 스니커즈
+125,daily,popular,Asics,Gel-NYC,D,101.5,0,medium,200,320,일반 아치|낮은 아치,94,169000,KS K 3405 규격 및 제조사 족형 매핑,젤 쿠셔닝과 레이어드 갑피를 갖춘 시티 러닝 스타일 스니커즈
+126,daily,popular,Puma,Speedcat OG,B,97.5,5,low,200,320,일반 아치,92,139000,KS K 3405 규격 및 제조사 족형 매핑,모터스포츠에서 영감을 받은 슬림한 로우프로파일 단화로 앞코가 매우 좁고 길쭉함
+127,daily,popular,Puma,Suede Classic XXI,C,99,0,medium,200,320,일반 아치,88,99000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드 갑피의 대표 클래식 단화로 무난한 폭과 평평한 밑창
+128,daily,popular,Puma,Palermo,B,98,5,medium,200,320,일반 아치,90,119000,KS K 3405 규격 및 제조사 족형 매핑,T-토 디자인의 터레이스 스타일 단화로 얇은 밑창에 폭이 좁은 편
+129,daily,popular,Onitsuka Tiger,Mexico 66,B,97.5,5,medium,200,320,일반 아치,96,159000,KS K 3405 규격 및 제조사 족형 매핑,얇은 가죽 갑피의 슬림한 복고 러닝 단화로 폭이 좁고 앞코가 날렵함
+130,daily,popular,Onitsuka Tiger,Serrano,B,98,5,medium,200,320,일반 아치,90,149000,KS K 3405 규격 및 제조사 족형 매핑,군더더기 없는 라인의 클래식 러닝 스타일로 발볼이 좁은 편
+131,daily,popular,Fila,Disruptor 2,D,101.5,0,low,200,320,일반 아치,90,99000,KS K 3405 규격 및 제조사 족형 매핑,톱니 모양의 두툼한 아웃솔이 특징인 청키 스니커즈
+132,daily,popular,Vans,Knu Skool,D,101.5,0,medium,200,320,일반 아치,92,109000,KS K 3405 규격 및 제조사 족형 매핑,부풀린 혀와 두툼한 실루엣의 90년대 스케이트 스타일로 앞쪽 공간이 여유로움
+133,daily,wide_comfort,Skechers,D'Lites,E,103.5,0,medium,200,320,낮은 아치|일반 아치,92,109000,KS K 3405 규격 및 제조사 족형 매핑,넉넉한 발볼과 두툼한 쿠션 미드솔로 편안하게 신는 청키 스니커즈
+134,daily,wide_comfort,Skechers,Slip-ins Ultra Flex 3.0,E,104,0,high,200,320,낮은 아치|일반 아치,94,119000,KS K 3405 규격 및 제조사 족형 매핑,손 안 대고 신는 힐 쿠션 슬립인 구조에 여유로운 발볼을 갖춘 모델
+135,daily,wide_comfort,Merrell,Jungle Moc,E,104,0,high,200,320,낮은 아치|일반 아치,93,149000,KS K 3405 규격 및 제조사 족형 매핑,발을 감싸는 슬립온 구조와 여유로운 라스트로 착화감이 편한 모크
+136,daily,popular,Nike,Air Max 270,D,101.5,0,medium,200,320,일반 아치|낮은 아치,94,199000,KS K 3405 규격 및 제조사 족형 매핑,발뒤꿈치의 큼직한 에어 유닛으로 쿠션이 좋은 데일리 스니커즈
+137,daily,popular,Nike,Air Max Plus,C,99,5,medium,200,320,일반 아치|높은 아치,90,209000,KS K 3405 규격 및 제조사 족형 매핑,케이지 구조가 발을 단단히 감싸 폭이 좁게 느껴지는 TN 에어맥스
+138,daily,popular,Nike,Air Max 97,D,100.5,0,low,200,320,일반 아치|높은 아치,88,229000,KS K 3405 규격 및 제조사 족형 매핑,전체 길이로 이어진 에어 유닛과 물결 라인이 특징인 에어맥스
+139,daily,popular,Nike,Air Max 95,D,100.5,0,medium,200,320,일반 아치|높은 아치,88,239000,KS K 3405 규격 및 제조사 족형 매핑,레이어드된 갑피와 비주얼 에어 유닛이 돋보이는 90년대 러닝 헤리티지
+140,daily,popular,Nike,Air Max DN,D,101,0,medium,200,320,일반 아치|높은 아치,90,229000,KS K 3405 규격 및 제조사 족형 매핑,듀얼 챔버 다이내믹 에어 시스템이 적용된 최신 에어맥스 라인
+141,daily,popular,Nike,Air Max SC,D,100.5,0,low,200,320,일반 아치,85,109000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 가격 부담이 적은 에어맥스 입문용 스니커즈
+142,daily,popular,Nike,Air Max Pulse,D,101,0,medium,200,320,일반 아치|높은 아치,80,179000,KS K 3405 규격 및 제조사 족형 매핑,레이어드된 갑피와 에어 유닛을 조합한 에어맥스 데일리 모델
+143,daily,popular,Nike,Air Huarache,D,100,5,high,200,320,일반 아치,78,169000,KS K 3405 규격 및 제조사 족형 매핑,네오프렌 슬리브가 발을 감싸는 양말형 착화감의 90년대 모델로 발등이 꽉 끼는 편
+144,daily,popular,Nike,Air Presto,D,100,5,high,200,320,일반 아치,78,159000,KS K 3405 규격 및 제조사 족형 매핑,스트레치 갑피가 발을 감싸는 양말 같은 착화감의 스니커즈로 사이즈를 작게 느끼는 편
+145,daily,popular,Nike,Air Force 1 Shadow,D,100.5,0,low,200,320,일반 아치,80,159000,KS K 3405 규격 및 제조사 족형 매핑,에어포스 1을 겹쳐 쌓은 디자인의 두툼한 플랫폼 스니커즈
+146,daily,popular,Nike,Waffle One,D,100.5,0,medium,200,320,일반 아치,85,109000,KS K 3405 규격 및 제조사 족형 매핑,와플 솔과 스웨이드·나일론 조합의 복고 러닝 스타일 데일리화
+147,daily,popular,Nike,Daybreak,D,100,5,medium,200,320,일반 아치,84,119000,KS K 3405 규격 및 제조사 족형 매핑,얇은 와플 아웃솔의 70년대 러닝 헤리티지 스니커즈
+148,daily,popular,Nike,P-6000,D,101,0,medium,200,320,일반 아치|높은 아치,88,139000,KS K 3405 규격 및 제조사 족형 매핑,2000년대 러닝 감성의 메쉬·합성 갑피 스니커즈
+149,daily,popular,Nike,V2K Run,D,101,0,high,200,320,일반 아치|높은 아치,94,139000,KS K 3405 규격 및 제조사 족형 매핑,Y2K 러닝 스타일의 레이어드 갑피와 쿠셔닝 좋은 스니커즈
+150,daily,popular,Adidas,Gazelle Indoor,B,98,5,medium,200,320,일반 아치,90,139000,KS K 3405 규격 및 제조사 족형 매핑,웨이브 고무창이 특징인 슬림한 인도어 단화로 폭이 좁은 편
+151,daily,popular,Adidas,Grand Court 2.0,C,99,0,low,200,320,일반 아치,88,79000,KS K 3405 규격 및 제조사 족형 매핑,깔끔한 합성가죽의 가성비 코트 스타일 단화
+152,daily,popular,Adidas,Advantage,C,99,0,low,200,320,일반 아치,84,79000,KS K 3405 규격 및 제조사 족형 매핑,미니멀한 코트 스타일의 합성가죽 단화
+153,daily,popular,Adidas,VL Court 3.0,C,99,0,medium,200,320,일반 아치,82,89000,KS K 3405 규격 및 제조사 족형 매핑,복고 스케이트 감성의 스웨이드·가죽 코트화
+154,daily,popular,Adidas,Breaknet 2.0,C,99,0,low,200,320,일반 아치,80,89000,KS K 3405 규격 및 제조사 족형 매핑,깔끔한 로우탑 라인의 가성비 데일리 단화
+155,daily,popular,Adidas,Hoops 3.0,D,100.5,0,low,200,320,일반 아치,78,89000,KS K 3405 규격 및 제조사 족형 매핑,농구화 스타일의 가성비 로우탑 스니커즈
+156,daily,popular,New Balance,237,D,101,0,medium,200,320,일반 아치,88,129000,KS K 3405 규격 및 제조사 족형 매핑,복고 러닝 라인의 가벼운 데일리 스니커즈
+157,daily,popular,New Balance,204L,D,100.5,0,medium,200,320,일반 아치,84,139000,KS K 3405 규격 및 제조사 족형 매핑,2000년대 감성의 슬림한 복고 러닝 스타일 스니커즈
+158,daily,popular,New Balance,740,D,101.5,0,medium,200,320,일반 아치|낮은 아치,86,139000,KS K 3405 규격 및 제조사 족형 매핑,2000년대 러닝 디자인을 재해석한 메쉬·합성 갑피 스니커즈
+159,daily,popular,New Balance,1000,D,101.5,0,medium,200,320,일반 아치,82,189000,KS K 3405 규격 및 제조사 족형 매핑,Y2K 러닝 디자인의 메탈릭 갑피 스니커즈
+160,daily,popular,New Balance,996,D,102,0,medium,200,320,낮은 아치|일반 아치,84,179000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드·메쉬 갑피와 ENCAP 미드솔의 클래식 러닝 스타일
+161,daily,popular,New Balance,992,D,102,0,medium,200,320,낮은 아치|일반 아치,84,289000,KS K 3405 규격 및 제조사 족형 매핑,Made in USA 라인의 클래식 러닝 스타일로 쿠셔닝이 뛰어남
+162,daily,popular,New Balance,997H,D,101.5,0,medium,200,320,일반 아치,78,119000,KS K 3405 규격 및 제조사 족형 매핑,복고 러닝 감성의 두툼한 솔을 가진 데일리 스니커즈
+163,daily,popular,New Balance,5740,D,102,0,medium,200,320,일반 아치,82,139000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 미드솔의 복고 청키 스니커즈
+164,daily,popular,New Balance,574 Legacy,D,101.5,0,medium,200,320,일반 아치|낮은 아치,80,119000,KS K 3405 규격 및 제조사 족형 매핑,전통 574를 현대적인 쿠셔닝으로 다듬은 데일리화
+165,daily,popular,New Balance,57/40,D,102,0,medium,200,320,일반 아치,78,139000,KS K 3405 규격 및 제조사 족형 매핑,청키한 90년대 러닝 디자인의 스니커즈
+166,daily,popular,Asics,Gel-Lyte III OG,D,100.5,0,medium,200,320,일반 아치,82,169000,KS K 3405 규격 및 제조사 족형 매핑,갈라진 혀 디자인이 특징인 복고 러닝 스니커즈
+167,daily,popular,Asics,Japan S,C,99,0,low,200,320,일반 아치,82,99000,KS K 3405 규격 및 제조사 족형 매핑,깔끔한 코트 스타일의 가성비 단화
+168,daily,popular,Asics,Skyhand OG,C,99,5,medium,200,320,일반 아치,78,139000,KS K 3405 규격 및 제조사 족형 매핑,핸드볼 헤리티지의 슬림한 스웨이드 단화
+169,daily,popular,Puma,Smash v2,C,99,0,low,200,320,일반 아치,84,69000,KS K 3405 규격 및 제조사 족형 매핑,깔끔한 합성가죽 코트화로 가격 부담이 적은 클래식 단화
+170,daily,popular,Puma,Carina 2.0,C,99,0,low,200,320,일반 아치,82,89000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 플랫폼 밑창의 가벼운 데일리 스니커즈
+171,daily,popular,Puma,Caven 2.0,C,99,0,low,200,320,일반 아치,78,79000,KS K 3405 규격 및 제조사 족형 매핑,미니멀한 라인의 가성비 데일리 스니커즈
+172,daily,popular,Puma,RS-X,D,101,0,high,200,320,일반 아치|높은 아치,82,139000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 미드솔의 복고 러닝 스타일 청키 스니커즈
+173,daily,popular,Puma,Mayze,D,100.5,0,low,200,320,일반 아치,84,119000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 플랫폼 아웃솔의 스타일리시한 스니커즈
+174,daily,popular,Puma,Slipstream,C,99,0,low,200,320,일반 아치,82,119000,KS K 3405 규격 및 제조사 족형 매핑,80년대 농구화 감성의 로우탑 가죽 스니커즈
+175,daily,popular,Puma,Anzarun Lite,D,100.5,0,high,200,320,일반 아치,78,79000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 쿠션 좋은 가성비 러닝 스타일 스니커즈
+176,daily,popular,Vans,Ultrarange EXO,D,101,0,high,200,320,일반 아치,82,119000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 편한 쿠션을 갖춘 데일리 스니커즈
+177,daily,popular,Vans,Lowland CC,D,100.5,0,medium,200,320,일반 아치,78,79000,KS K 3405 규격 및 제조사 족형 매핑,올드스쿨 스타일의 가볍고 가성비 좋은 단화
+178,daily,wide_comfort,Skechers,Uno,E,103.5,0,medium,200,320,낮은 아치|일반 아치,88,99000,KS K 3405 규격 및 제조사 족형 매핑,에어 쿠션 미드솔의 편안한 데일리 스니커즈
+179,daily,wide_comfort,Skechers,Dynamight 2.0,E,103.5,0,high,200,320,낮은 아치|일반 아치,80,89000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 푹신한 쿠셔닝의 가성비 데일리 스니커즈
+180,daily,wide_comfort,Skechers,Slip-ins Summits,E,103.5,0,high,200,320,낮은 아치|일반 아치,84,99000,KS K 3405 규격 및 제조사 족형 매핑,손 안 대고 신는 슬립인 구조의 가볍고 통기성 좋은 데일리 스니커즈
+181,daily,wide_comfort,Skechers,Arch Fit D'Lux,E,103.5,0,medium,200,320,낮은 아치|일반 아치,80,129000,KS K 3405 규격 및 제조사 족형 매핑,아치 서포트 인솔을 갖춘 편안한 데일리 스니커즈
+182,daily,popular,Onitsuka Tiger,Mexico 66 SD,B,97.5,5,medium,200,320,일반 아치,88,159000,KS K 3405 규격 및 제조사 족형 매핑,멕시코 66의 슬림한 실루엣을 이은 모델로 폭이 좁은 편
+183,daily,popular,Onitsuka Tiger,Mexico 66 Slip-On,B,97.5,5,medium,200,320,일반 아치,86,159000,KS K 3405 규격 및 제조사 족형 매핑,끈 없이 신는 슬립온 버전의 멕시코 66으로 폭이 좁은 편
+302,daily,popular,On Running,Cloud 5,D,100.5,5,high,220,315,일반 아치,93,189000,RunRepeat Lab 및 KS 규격,스피드 레이싱 시스템의 초경량 워킹화이나 발등이 낮게 설계됨
+305,daily,wide_comfort,Skechers,Go Walk Arch Fit Wide,2E,106.5,0,high,220,310,낮은 아치|일반 아치,92,119000,KS 규격 매핑,아치 서포트 인솔이 발바닥 빈 공간을 채워주는 평발·발볼 특화 워킹화
+309,daily,popular,Hoka,Transport,D,101.5,0,medium,220,320,일반 아치,88,199000,KS K 3405 규격 및 제조사 족형 매핑,출퇴근·여행용으로 세련된 디자인에 쿠셔닝을 더한 모델
+313,daily,wide_comfort,Skechers,Go Walk 7,E,103.5,0,high,220,320,낮은 아치|일반 아치,90,109000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 유연한 어퍼와 여유로운 발볼의 워킹화
+314,daily,wide_comfort,Skechers,Max Cushioning Elite 2.0,E,104,0,high,220,320,낮은 아치|일반 아치,86,149000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 맥스 쿠션 미드솔로 피로를 줄여주는 워킹화
+315,daily,wide_comfort,Brooks,Addiction Walker 2,2E,106,0,medium,220,320,낮은 아치|일반 아치|높은 아치,78,169000,KS K 3405 규격 및 제조사 족형 매핑,APMA 인증을 받은 정통 워킹화로 넓은 폭과 안정적인 지지력을 제공
+201,running,popular,Nike,Pegasus 41,D,100.5,5,high,220,320,일반 아치|높은 아치,95,149000,RunRepeat Lab 및 KS 규격,대중적인 올라운더 러닝화이나 중족부 밀착감이 강한 서구형 족형
+202,running,popular,Adidas,Adizero SL2,D,100,5,high,220,315,일반 아치|높은 아치,93,139000,RunRepeat Lab 및 KS 규격,라이트스트라이크 프로 폼이 탑재된 경량 러닝화로 레이싱 핏 적용
+203,running,wide_comfort,Asics,Novablast 4 Wide (2E),2E,105.5,0,high,220,320,일반 아치|높은 아치,96,169000,RunRepeat Lab 및 KS 규격,트램펄린 구조의 반발력과 2E 와이드 핏을 동시에 제공하는 러닝화
+204,running,wide_comfort,New Balance,Fresh Foam X 1080 v13 (2E),2E,106,0,high,210,320,낮은 아치|일반 아치,94,199000,RunRepeat Lab 및 KS 규격,엔지니어드 메쉬와 넓은 베이스가 발볼 압박 없이 안정적인 주행을 지원
+205,running,wide_comfort,Brooks,Ghost 16 Wide (2E),2E,106,0,high,220,320,낮은 아치|일반 아치,91,169000,RunRepeat Lab 및 KS 규격,족부의학협회(APMA) 인증을 받은 정통 와이드 안정화
+206,running,popular,Adidas,Duramo Speed,E,103.5,0,high,220,310,일반 아치|낮은 아치,90,89000,RunRepeat Lab 및 KS 규격,입문자용 라이트스트라이크 미드솔과 여유로운 발볼을 갖춘 가성비 러닝화
+207,running,popular,Nike,Vomero 18,D,102,0,high,220,320,일반 아치|낮은 아치,93,179000,KS K 3405 규격 및 제조사 족형 매핑,ZoomX 폼과 두툼한 쿠셔닝으로 데일리 장거리 러닝에 적합한 맥스 쿠션 모델
+208,running,popular,Nike,Invincible 3,D,102.5,0,high,220,320,일반 아치|낮은 아치,91,229000,KS K 3405 규격 및 제조사 족형 매핑,ZoomX 폼의 두툼한 미드솔로 충격 흡수가 뛰어난 맥스 쿠션 러닝화
+209,running,popular,Nike,Structure 25,D,101,0,high,220,320,낮은 아치|일반 아치,85,159000,KS K 3405 규격 및 제조사 족형 매핑,과내전을 잡아주는 안정화 러닝화로 발 안쪽 지지력이 좋음
+210,running,popular,Nike,Zoom Fly 6,D,100,5,high,220,320,일반 아치|높은 아치,85,199000,KS K 3405 규격 및 제조사 족형 매핑,카본 플레이트를 적용한 템포·레이스용 러닝화로 중족부 밀착감이 강함
+211,running,popular,Nike,Vaporfly 3,C,99,5,high,220,320,일반 아치|높은 아치,88,329000,KS K 3405 규격 및 제조사 족형 매핑,레이싱용 카본 플레이트 슈즈로 발을 감싸는 날렵한 핏
+212,running,popular,Nike,Revolution 7,D,101,0,high,220,320,일반 아치,88,89000,KS K 3405 규격 및 제조사 족형 매핑,입문자용 가벼운 데일리 러닝화로 가격 부담이 적음
+213,running,popular,Adidas,Adizero Boston 12,D,100.5,5,high,220,320,일반 아치|높은 아치,92,189000,KS K 3405 규격 및 제조사 족형 매핑,에너지로드 구조와 라이트스트라이크 프로 폼의 템포·마라톤 트레이닝화
+214,running,popular,Adidas,Adizero Adios Pro 4,C,99,5,high,220,320,일반 아치|높은 아치,85,349000,KS K 3405 규격 및 제조사 족형 매핑,카본 에너지로드를 탑재한 레이싱 슈즈로 발을 단단히 잡아주는 날렵한 핏
+215,running,popular,Adidas,Supernova Rise,D,101.5,0,high,220,320,낮은 아치|일반 아치,90,159000,KS K 3405 규격 및 제조사 족형 매핑,데일리 트레이닝용 쿠셔닝과 안정적인 지지력을 갖춘 입문~중급자용 러닝화
+216,running,popular,Asics,Gel-Nimbus 27,D,102,0,high,220,320,일반 아치|낮은 아치,93,249000,KS K 3405 규격 및 제조사 족형 매핑,FF BLAST PLUS ECO 폼의 맥스 쿠션 데일리 트레이너로 장거리 러닝에 적합
+217,running,popular,Asics,Gel-Cumulus 27,D,101,0,high,220,320,일반 아치,91,179000,KS K 3405 규격 및 제조사 족형 매핑,균형 잡힌 쿠셔닝과 반발력의 올라운더 데일리 러닝화
+218,running,popular,Asics,Novablast 5,D,101,0,high,220,320,일반 아치|높은 아치,94,179000,KS K 3405 규격 및 제조사 족형 매핑,트램펄린 구조의 반발력이 좋은 인기 데일리 러닝화
+219,running,popular,Asics,Superblast 2,D,102,0,high,220,320,일반 아치|높은 아치,88,269000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 미드솔과 가벼운 무게를 동시에 갖춘 맥스 쿠션 트레이너
+220,running,popular,Asics,GT-2000 13,D,101,0,high,220,320,낮은 아치|일반 아치,88,179000,KS K 3405 규격 및 제조사 족형 매핑,안정화 기능이 들어간 러닝화로 평발·과내전 러너에게 인기
+221,running,popular,Asics,Gel-Pulse 16,D,101,0,high,220,320,일반 아치,82,99000,KS K 3405 규격 및 제조사 족형 매핑,가격 부담이 적은 입문용 데일리 러닝화
+222,running,popular,New Balance,Fresh Foam X 880 v15,D,101.5,0,high,220,320,일반 아치|낮은 아치,92,169000,KS K 3405 규격 및 제조사 족형 매핑,균형 잡힌 쿠셔닝의 정석 같은 데일리 러닝화
+223,running,popular,New Balance,FuelCell Rebel v4,D,100.5,0,high,220,320,일반 아치,88,179000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 통통 튀는 반발력의 템포 데일리 러닝화
+224,running,popular,New Balance,FuelCell Propel v5,D,101,0,high,220,320,일반 아치,86,139000,KS K 3405 규격 및 제조사 족형 매핑,FuelCell 폼의 반발력을 합리적인 가격에 제공하는 러닝화
+225,running,popular,Brooks,Ghost 16,D,102,0,high,220,320,일반 아치|낮은 아치,93,169000,KS K 3405 규격 및 제조사 족형 매핑,부드럽고 무난한 쿠셔닝으로 입문자부터 중급자까지 선호하는 정통 데일리화
+226,running,popular,Brooks,Glycerin 22,D,102.5,0,high,220,320,일반 아치|낮은 아치,88,219000,KS K 3405 규격 및 제조사 족형 매핑,쿠셔닝을 극대화한 프리미엄 데일리 러닝화
+227,running,popular,Brooks,Adrenaline GTS 24,D,102,0,high,220,320,낮은 아치|일반 아치,87,169000,KS K 3405 규격 및 제조사 족형 매핑,가이드레일 구조로 과내전을 잡아주는 대표 안정화
+228,running,popular,Brooks,Launch 10,D,100.5,0,high,220,320,일반 아치,80,139000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 반응성이 좋은 템포용 데일리 러닝화
+229,running,popular,Saucony,Ride 17,D,101,0,high,220,320,일반 아치,92,169000,KS K 3405 규격 및 제조사 족형 매핑,균형 잡힌 쿠셔닝과 안정적인 착화감의 올라운더 러닝화
+230,running,popular,Saucony,Triumph 22,D,102,0,high,220,320,일반 아치|낮은 아치,88,219000,KS K 3405 규격 및 제조사 족형 매핑,PWRRUN+ 폼의 부드러운 맥스 쿠션 러닝화
+231,running,popular,Saucony,Guide 17,D,101.5,0,high,220,320,낮은 아치|일반 아치,85,189000,KS K 3405 규격 및 제조사 족형 매핑,가이드 프레임 구조의 안정화 러닝화
+232,running,popular,Saucony,Endorphin Speed 4,D,100,5,high,220,320,일반 아치|높은 아치,90,279000,KS K 3405 규격 및 제조사 족형 매핑,나일론 플레이트와 반발력 좋은 폼의 스피드 트레이닝화
+233,running,popular,Saucony,Kinvara 15,C,99,5,high,220,320,일반 아치,80,149000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 날렵한 핏의 경량 러닝화
+234,running,popular,Mizuno,Wave Rider 28,D,100.5,0,high,220,320,일반 아치,85,159000,KS K 3405 규격 및 제조사 족형 매핑,웨이브 플레이트 구조의 안정적인 일본 정통 데일리 러닝화
+235,running,popular,Mizuno,Wave Inspire 21,D,101,0,high,220,320,낮은 아치|일반 아치,80,169000,KS K 3405 규격 및 제조사 족형 매핑,웨이브 플레이트와 지지 구조를 갖춘 안정화 러닝화
+236,running,popular,Mizuno,Wave Sky 8,D,102,0,high,220,320,일반 아치|낮은 아치,78,199000,KS K 3405 규격 및 제조사 족형 매핑,부드러운 쿠셔닝의 프리미엄 맥스 쿠션 러닝화
+237,running,popular,On Running,Cloudsurfer,D,101,0,high,220,320,일반 아치|높은 아치,93,219000,KS K 3405 규격 및 제조사 족형 매핑,클라우드텍 쿠셔닝과 부드러운 롤링감의 데일리 러닝화
+238,running,popular,On Running,Cloudflow 4,D,100.5,5,high,220,320,일반 아치|높은 아치,88,209000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 반응성이 좋은 경량 데일리 러닝화
+239,running,popular,On Running,Cloudrunner 2,D,101.5,0,high,220,320,낮은 아치|일반 아치,85,209000,KS K 3405 규격 및 제조사 족형 매핑,안정감 있는 가이드 구조의 데일리 러닝화
+240,running,popular,Hoka,Mach 6,D,100.5,0,high,220,320,일반 아치,90,189000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 반발력 좋은 템포 데일리 러닝화
+241,running,popular,Hoka,Rincon 4,D,100.5,0,high,220,320,일반 아치,82,169000,KS K 3405 규격 및 제조사 족형 매핑,초경량 쿠셔닝 러닝화
+242,running,popular,Hoka,Arahi 7,D,101,0,high,220,320,낮은 아치|일반 아치,80,169000,KS K 3405 규격 및 제조사 족형 매핑,J-프레임 구조로 안정성을 더한 안정화 러닝화
+243,running,popular,Puma,Velocity Nitro 3,D,101,0,high,220,320,일반 아치,80,129000,KS K 3405 규격 및 제조사 족형 매핑,Nitro 폼 쿠셔닝의 가성비 데일리 러닝화
+244,running,popular,Puma,Deviate Nitro 3,D,100,5,high,220,320,일반 아치|높은 아치,78,199000,KS K 3405 규격 및 제조사 족형 매핑,카본 플레이트를 적용한 스피드 러닝화
+245,running,wide_comfort,Asics,Gel-Nimbus 27 Wide (2E),2E,106,0,high,220,320,일반 아치|낮은 아치,90,249000,KS K 3405 규격 및 제조사 족형 매핑,맥스 쿠션 데일리 트레이너를 2E 와이드 폭으로 제공해 발볼 압박이 적음
+246,running,wide_comfort,Asics,Gel-Cumulus 27 Wide (2E),2E,105.5,0,high,220,320,일반 아치,88,179000,KS K 3405 규격 및 제조사 족형 매핑,올라운더 데일리 러닝화의 2E 와이드 버전
+247,running,wide_comfort,New Balance,Fresh Foam X 880 v15 (2E),2E,106,0,high,220,320,일반 아치|낮은 아치,90,169000,KS K 3405 규격 및 제조사 족형 매핑,데일리 러닝화의 정석인 880을 2E 와이드 폭으로 제공
+248,running,wide_comfort,Brooks,Adrenaline GTS 24 Wide (2E),2E,106,0,high,220,320,낮은 아치|일반 아치,86,169000,KS K 3405 규격 및 제조사 족형 매핑,가이드레일 안정화 러닝화의 2E 와이드 버전
+249,running,wide_comfort,Saucony,Ride 17 Wide (2E),2E,105.5,0,high,220,320,일반 아치,84,169000,KS K 3405 규격 및 제조사 족형 매핑,올라운더 러닝화 라이드의 와이드 버전
+250,running,wide_comfort,Hoka,Arahi 7 Wide (2E),2E,105.5,0,high,220,320,낮은 아치|일반 아치,78,169000,KS K 3405 규격 및 제조사 족형 매핑,J-프레임 안정화 러닝화의 2E 와이드 버전
+251,running,wide_comfort,Altra,Torin 7,2E,106.5,0,high,220,320,일반 아치,70,219000,KS K 3405 규격 및 제조사 족형 매핑,발가락이 자연스럽게 펴지는 풋쉐이프 토박스의 제로드롭 러닝화
+252,running,popular,Nike,Initiator,D,101,0,high,220,320,일반 아치,85,79000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 통기성 좋은 메쉬 갑피의 입문용 데일리 러닝화로 가격 부담이 적음
+253,running,popular,Nike,Downshifter 13,D,101,0,high,220,320,일반 아치,82,89000,KS K 3405 규격 및 제조사 족형 매핑,푹신한 폼과 넉넉한 쿠션을 갖춘 입문용 러닝화
+254,running,popular,Nike,Winflo 11,D,101,0,high,220,320,일반 아치,84,119000,KS K 3405 규격 및 제조사 족형 매핑,편안한 쿠셔닝의 데일리 러닝·워킹 겸용 모델
+255,running,popular,Nike,Quest 6,D,101,0,high,220,320,일반 아치,82,119000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 반응성 있는 쿠셔닝의 입문~중급자용 러닝화
+256,running,popular,Nike,Journey Run,D,101,0,high,220,320,일반 아치,78,109000,KS K 3405 규격 및 제조사 족형 매핑,부드러운 쿠셔닝의 입문용 데일리 러닝화
+257,running,popular,Nike,Pegasus Plus,D,101,0,high,220,320,일반 아치|높은 아치,86,209000,KS K 3405 규격 및 제조사 족형 매핑,ZoomX 폼을 적용한 프리미엄 페가수스로 가볍고 반발력이 좋음
+258,running,popular,Nike,Infinity Run 4,D,102,0,high,220,320,낮은 아치|일반 아치,84,189000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 폼과 넓은 베이스로 안정적인 맥스 쿠션 러닝화
+259,running,popular,Nike,Interact Run,D,101,0,high,220,320,일반 아치,76,99000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 편한 입문용 데일리 러닝화
+260,running,popular,Adidas,Ultraboost Light,D,101.5,0,high,220,320,일반 아치|높은 아치,88,229000,KS K 3405 규격 및 제조사 족형 매핑,가벼워진 부스트 폼의 프리미엄 데일리·러닝화
+261,running,popular,Adidas,Adizero Evo SL,D,100.5,5,high,220,320,일반 아치|높은 아치,84,219000,KS K 3405 규격 및 제조사 족형 매핑,경량 라이트스트라이크 폼의 스피드 트레이닝화
+262,running,popular,Adidas,Supernova Solution,D,101.5,0,high,220,320,낮은 아치|일반 아치,78,179000,KS K 3405 규격 및 제조사 족형 매핑,안정화 구조를 갖춘 쿠셔닝 좋은 러닝화
+263,running,popular,Adidas,Runfalcon 5,D,101,0,high,220,320,일반 아치,80,79000,KS K 3405 규격 및 제조사 족형 매핑,가벼운 입문용 러닝화로 가격 부담이 적음
+264,running,popular,Adidas,Questar 3,D,101,0,high,220,320,일반 아치,76,89000,KS K 3405 규격 및 제조사 족형 매핑,입문용 데일리 러닝화
+265,running,popular,New Balance,Fresh Foam X 1080 v14,D,102,0,high,220,320,일반 아치|낮은 아치,86,199000,KS K 3405 규격 및 제조사 족형 매핑,푹신한 맥스 쿠션의 프리미엄 데일리 러닝화
+266,running,popular,Asics,Gel-Kayano 31,D,101.5,0,high,220,320,낮은 아치|일반 아치,90,239000,KS K 3405 규격 및 제조사 족형 매핑,안정화 기반의 프리미엄 쿠셔닝 모델로 일상·러닝 모두 인기
+267,running,popular,Asics,Gel-Kayano 30,D,101.5,0,high,220,320,낮은 아치|일반 아치,84,219000,KS K 3405 규격 및 제조사 족형 매핑,안정화 기반의 쿠셔닝 모델로 평발 러너에게 인기
+268,running,popular,Asics,GT-1000 13,D,101,0,high,220,320,낮은 아치|일반 아치,80,129000,KS K 3405 규격 및 제조사 족형 매핑,가성비 좋은 입문~중급용 안정화 러닝화
+269,running,popular,Asics,Magic Speed 4,D,100,5,high,220,320,일반 아치|높은 아치,78,199000,KS K 3405 규격 및 제조사 족형 매핑,카본 플레이트를 적용한 가성비 스피드 러닝화
+270,running,popular,Under Armour,Charged Assert 10,D,101,0,high,220,320,일반 아치,76,99000,KS K 3405 규격 및 제조사 족형 매핑,입문용 데일리 러닝화
+271,running,popular,Under Armour,Charged Pursuit 3,D,101,0,high,220,320,일반 아치,74,89000,KS K 3405 규격 및 제조사 족형 매핑,가성비 좋은 입문용 러닝·워킹 겸용화
+272,running,popular,Under Armour,HOVR Sonic 6,D,101,0,high,220,320,일반 아치,72,139000,KS K 3405 규격 및 제조사 족형 매핑,HOVR 쿠셔닝의 데일리 러닝화
+301,running,popular,On Running,Cloudmonster,D,101.5,0,high,220,315,일반 아치|높은 아치,94,219000,RunRepeat Lab 및 KS 규격,대형 클라우드텍 쿠셔닝과 롤링감으로 장시간 워킹에 적합한 모델
+303,running,wide_comfort,Hoka,Bondi 8 Wide (2E),2E,106,0,high,210,320,높은 아치|일반 아치|낮은 아치,97,219000,조원 실측 및 KS 규격,맥시멀 쿠셔닝과 2E 와이드 설계로 스탠딩 워크 및 워킹 피로도 최소화
+304,running,wide_comfort,Hoka,Clifton 9 Wide (2E),2E,105.5,0,high,210,320,일반 아치|낮은 아치,95,189000,RunRepeat Lab 및 KS 규격,가벼운 무게와 넉넉한 2E 토박스를 갖춘 장거리 여행 특화 워킹화
+306,running,wide_comfort,Asics,Gel-Contend 8 Wide (2E),2E,105.5,0,high,210,320,낮은 아치|일반 아치,90,79000,RunRepeat Lab 및 KS 규격,젤 쿠셔닝과 여유로운 2E 족형을 7만 원대에 구현한 실속형 워킹화
+307,running,popular,Hoka,Clifton 9,D,102,0,high,220,320,일반 아치|높은 아치,96,189000,KS K 3405 규격 및 제조사 족형 매핑,가벼우면서 푹신한 쿠셔닝으로 워킹·러닝 모두 인기인 대표 모델
+308,running,popular,Hoka,Bondi 8,D,102.5,0,high,220,320,일반 아치|낮은 아치,94,219000,KS K 3405 규격 및 제조사 족형 매핑,맥시멀 쿠셔닝으로 장시간 서 있거나 걷는 일에 적합한 모델
+310,running,popular,On Running,Cloudswift 3,D,101,0,high,220,320,일반 아치,85,209000,KS K 3405 규격 및 제조사 족형 매핑,도심 보행에 맞춘 쿠셔닝과 롤링감의 워킹화
+311,running,popular,Asics,Gel-Excite 10,D,101.5,0,high,220,320,일반 아치,84,89000,KS K 3405 규격 및 제조사 족형 매핑,젤 쿠셔닝을 갖춘 가성비 데일리 워킹화
+312,running,popular,Adidas,Duramo SL 2,D,101,0,high,220,320,일반 아치,84,79000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 편한 입문용 워킹·러닝 겸용화
+401,training,popular,Nike,Metcon 9,D,101,5,low,220,320,일반 아치|낮은 아치,96,169000,RunRepeat Lab 및 KS 규격,하이퍼리프트 플레이트로 스쿼트 지지력이 뛰어나나 외피 보강재가 단단함
+402,training,popular,Vans,Old Skool,D,100,0,medium,200,320,일반 아치,94,79000,조원 실측 및 KS 규격,압축되지 않는 평평한 와플 고무창으로 웨이트 리프팅 및 일상 겸용에 적합
+403,training,wide_comfort,Reebok,Nano X4,2E,105,0,high,220,320,낮은 아치|일반 아치,93,159000,RunRepeat Lab 및 KS 규격,발가락이 자연스럽게 펴지도록 전족부를 넓게 설계한 크로스핏 트레이닝화
+404,training,wide_comfort,Mizuno,Morelia Neo TF,2E,104.5,0,medium,220,300,일반 아치|낮은 아치,91,139000,KS 규격 매핑,동양인 와이드 족형과 부드러운 가죽 전족부를 적용한 인도어·풋살화
+405,training,wide_comfort,Reebok,Nano Gym Wide,E,104,0,high,220,310,일반 아치|낮은 아치,89,89000,KS 규격 매핑,합리적인 가격대에 넓은 전족부와 평평한 아웃솔을 제공하는 헬스 특화 모델
+406,training,popular,Nike,Free Metcon 6,D,100.5,5,high,220,320,일반 아치|낮은 아치,90,169000,KS K 3405 규격 및 제조사 족형 매핑,유연한 프리 솔과 안정적인 힐로 웨이트·HIIT 모두 소화하는 트레이닝화
+407,training,popular,Nike,Romaleos 4,D,100,0,low,220,320,일반 아치,78,259000,KS K 3405 규격 및 제조사 족형 매핑,단단한 힐 플랫폼과 스트랩으로 스쿼트·역도에 특화된 웨이트리프팅화
+408,training,popular,Adidas,Adipower Weightlifting 3,D,100.5,0,low,220,320,일반 아치,68,279000,KS K 3405 규격 및 제조사 족형 매핑,단단한 힐과 스트랩으로 역도 동작에 특화된 웨이트리프팅화
+409,training,popular,Reebok,Legacy Lifter III,D,101,0,low,220,320,일반 아치,70,279000,KS K 3405 규격 및 제조사 족형 매핑,딱딱한 힐과 안정적인 지지 구조의 웨이트리프팅화
+410,training,popular,Adidas,Dropset 3 Trainer,D,101,0,medium,220,320,일반 아치|낮은 아치,82,169000,KS K 3405 규격 및 제조사 족형 매핑,안정적인 힐과 넓은 베이스로 웨이트에 쓰기 좋은 트레이닝화
+411,training,popular,Under Armour,TriBase Reign 6,D,100.5,0,medium,220,320,일반 아치,80,169000,KS K 3405 규격 및 제조사 족형 매핑,낮고 안정적인 아웃솔의 크로스핏·웨이트 트레이닝화
+412,training,popular,Under Armour,Project Rock 6,D,101,0,medium,220,320,일반 아치,82,189000,KS K 3405 규격 및 제조사 족형 매핑,단단한 지지력과 쿠셔닝을 갖춘 고강도 트레이닝화
+413,training,popular,Puma,Fuse 3.0,D,101,0,medium,220,320,일반 아치,75,129000,KS K 3405 규격 및 제조사 족형 매핑,평평한 아웃솔과 안정적인 지지력의 짐 트레이닝화
+414,training,popular,Reebok,Flexagon Force 4,D,101.5,0,high,220,320,일반 아치,80,99000,KS K 3405 규격 및 제조사 족형 매핑,유연한 어퍼와 평평한 밑창의 가성비 헬스·짐 트레이닝화
+415,training,popular,Nike,Phantom GX 2 Academy TF,B,98,5,medium,220,320,일반 아치,80,119000,KS K 3405 규격 및 제조사 족형 매핑,좁고 날렵한 핏의 인조잔디·풋살 겸용 터프화
+416,training,popular,Adidas,Predator League TF,D,100,0,medium,220,320,일반 아치,78,119000,KS K 3405 규격 및 제조사 족형 매핑,인조잔디·풋살 겸용 터프화로 무난한 폭
+417,training,popular,Nike,Tiempo Legend 10 Academy TF,D,100.5,0,medium,220,320,일반 아치,78,119000,KS K 3405 규격 및 제조사 족형 매핑,가죽 느낌의 갑피로 볼 터치감이 좋은 인조잔디·풋살 겸용 터프화
+418,training,popular,Asics,Gel-Rocket 11,D,101,0,medium,220,320,일반 아치,75,89000,KS K 3405 규격 및 제조사 족형 매핑,실내 배구·배드민턴·핸드볼 등 인도어 코트용 쿠셔닝화
+419,training,popular,Yonex,Power Cushion 65 Z3,D,100.5,0,medium,220,320,일반 아치|높은 아치,85,159000,KS K 3405 규격 및 제조사 족형 매핑,배드민턴 전용 파워쿠션 슈즈로 스텝과 착지 충격 흡수에 특화
+420,training,wide_comfort,Yonex,Power Cushion 65 Z3 Wide,E,104.5,0,medium,220,320,일반 아치|낮은 아치,78,159000,KS K 3405 규격 및 제조사 족형 매핑,발볼이 넓은 사람을 위한 와이드 버전 배드민턴화
+421,training,popular,Nike,Air Max Alpha Trainer 5,D,101,0,medium,220,320,일반 아치|낮은 아치,85,119000,KS K 3405 규격 및 제조사 족형 매핑,에어 유닛과 넓고 평평한 아웃솔로 웨이트·짐 트레이닝에 적합한 모델
+422,training,popular,Nike,In-Season TR 13,D,101,0,high,220,320,일반 아치,75,99000,KS K 3405 규격 및 제조사 족형 매핑,유연한 쿠셔닝과 안정적인 밑창의 입문용 짐 트레이닝화
+423,training,popular,Nike,Legend Essential 3,D,101,0,high,220,320,일반 아치,75,79000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 가격 부담이 적은 입문용 트레이닝화
+424,training,popular,Nike,Superrep Go 3,D,100.5,0,high,220,320,일반 아치,78,119000,KS K 3405 규격 및 제조사 족형 매핑,HIIT와 클래스 운동에 적합한 유연한 트레이닝화
+425,training,popular,Nike,G.T. Cut 3,D,100,5,medium,220,320,일반 아치|높은 아치,82,189000,KS K 3405 규격 및 제조사 족형 매핑,빠른 방향 전환에 대응하는 농구화로 발을 단단히 잡아주는 핏
+426,training,popular,Nike,Precision 7,D,101,0,medium,220,320,일반 아치,78,79000,KS K 3405 규격 및 제조사 족형 매핑,가성비 좋은 입문용 농구화
+427,training,popular,Nike,Air Max Impact 4,D,101,0,medium,220,320,일반 아치|높은 아치,80,109000,KS K 3405 규격 및 제조사 족형 매핑,에어 유닛 쿠셔닝을 갖춘 가성비 농구화
+501,outdoor,popular,Salomon,XT-6,B,97.5,5,low,220,320,일반 아치|높은 아치,97,259000,RunRepeat Lab 및 KS 규격,고프코어 대표 모델이나 산악 레이싱 족형으로 중족부와 발볼이 매우 좁음
+502,outdoor,popular,Salomon,ACS Pro,C,99,5,low,220,315,일반 아치,92,269000,RunRepeat Lab 및 KS 규격,측면 케이지 구조가 발을 단단히 고정하는 아웃도어 스니커즈
+503,outdoor,wide_comfort,Salomon,Ultra Glide 2 Wide (2E),2E,105,0,high,220,320,낮은 아치|일반 아치|높은 아치,91,189000,RunRepeat Lab 및 KS 규격,살로몬의 좁은 발볼 한계를 해결한 공식 2E 와이드 트레일 슈즈
+504,outdoor,wide_comfort,Hoka,Anacapa 2 Low GTX Wide,2E,105.5,0,medium,220,320,낮은 아치|일반 아치,93,229000,RunRepeat Lab 및 KS 규격,고어텍스 방수와 와이드 발볼 및 비브람 아웃솔을 결합한 아웃도어 슈즈
+505,outdoor,wide_comfort,Asics,Gel-Sonoma 15-50,E,104,5,high,220,310,낮은 아치|일반 아치,93,119000,조원 실측 및 KS 규격,트레일 아웃솔과 여유로운 어퍼를 10만 원 초반대에 구현한 고프코어 가성비 픽
+506,outdoor,popular,Salomon,XT-4 OG,B,98,5,low,220,320,일반 아치|높은 아치,93,219000,KS K 3405 규격 및 제조사 족형 매핑,고프코어 인기 모델로 발 전체를 단단히 잡아주지만 폭이 좁은 편
+507,outdoor,popular,Salomon,Speedcross 6,B,97.5,5,low,220,320,일반 아치|높은 아치,93,239000,KS K 3405 규격 및 제조사 족형 매핑,접지력 강한 러그 아웃솔의 트레일 러닝화로 중족부와 발볼이 좁은 편
+508,outdoor,popular,Salomon,XA Pro 3D V9,C,99,5,low,220,320,일반 아치,90,219000,KS K 3405 규격 및 제조사 족형 매핑,안정적인 지지력의 트레일·하이킹 겸용 모델로 폭이 좁은 편
+509,outdoor,popular,Salomon,Sense Ride 5,C,99,5,low,220,320,일반 아치|높은 아치,82,189000,KS K 3405 규격 및 제조사 족형 매핑,쿠셔닝이 좋은 트레일 러닝화로 폭은 좁은 편
+510,outdoor,popular,Salomon,X Ultra 4 GTX,C,99,5,medium,220,320,일반 아치,86,239000,KS K 3405 규격 및 제조사 족형 매핑,고어텍스 방수 기능을 갖춘 입문~중급 하이킹화
+511,outdoor,popular,Hoka,Speedgoat 6,D,100.5,0,medium,220,320,일반 아치|높은 아치,90,239000,KS K 3405 규격 및 제조사 족형 매핑,쿠셔닝과 접지력을 겸비한 대표 트레일 러닝화
+512,outdoor,popular,Hoka,Challenger 7,D,101,0,high,220,320,일반 아치,82,189000,KS K 3405 규격 및 제조사 족형 매핑,도로와 트레일을 오가는 하이브리드 러닝화
+513,outdoor,popular,Hoka,Torrent 3,D,100,5,high,220,320,일반 아치|높은 아치,76,169000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 반응성 좋은 트레일 러닝화
+514,outdoor,popular,Hoka,Anacapa 2 Low GTX,D,101.5,0,medium,220,320,일반 아치,88,229000,KS K 3405 규격 및 제조사 족형 매핑,고어텍스 방수와 비브람 아웃솔을 갖춘 경량 하이킹화
+515,outdoor,popular,Merrell,Moab 3 GTX,D,102,0,medium,220,320,일반 아치|낮은 아치,92,179000,KS K 3405 규격 및 제조사 족형 매핑,푹신한 착화감과 넉넉한 토박스로 사랑받는 입문용 하이킹화
+516,outdoor,wide_comfort,Merrell,Moab 3 Wide (2E),2E,105.5,0,medium,220,320,낮은 아치|일반 아치,80,159000,KS K 3405 규격 및 제조사 족형 매핑,Moab 3의 와이드 버전으로 발볼이 넓은 하이커에게 적합
+517,outdoor,popular,Merrell,Moab Speed 2,D,100.5,0,medium,220,320,일반 아치|높은 아치,85,179000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 유연한 하이킹·트레일 겸용 모델
+518,outdoor,wide_comfort,Keen,Targhee III Low WP,E,104,0,medium,220,320,낮은 아치|일반 아치|높은 아치,80,219000,KS K 3405 규격 및 제조사 족형 매핑,넓은 토박스와 방수 소재로 하이킹·캠핑에 편한 모델
+519,outdoor,wide_comfort,Altra,Lone Peak 8,2E,106.5,0,high,220,320,일반 아치,70,219000,KS K 3405 규격 및 제조사 족형 매핑,발가락이 자연스럽게 펴지는 풋쉐이프 토박스의 트레일 러닝화
+520,outdoor,popular,La Sportiva,Bushido III,B,97.5,5,low,220,320,일반 아치|높은 아치,65,249000,KS K 3405 규격 및 제조사 족형 매핑,기술적인 지형에 강한 접지력과 정밀한 핏의 트레일화
+521,outdoor,popular,Brooks,Cascadia 18,D,102,0,medium,220,320,일반 아치,78,179000,KS K 3405 규격 및 제조사 족형 매핑,안정적인 쿠셔닝과 보호력의 트레일 러닝화
+522,outdoor,popular,Saucony,Peregrine 14,D,100.5,0,medium,220,320,일반 아치|높은 아치,78,179000,KS K 3405 규격 및 제조사 족형 매핑,접지력과 쿠셔닝을 갖춘 트레일 러닝화
+523,outdoor,popular,Nike,Pegasus Trail 5,D,101,0,high,220,320,일반 아치,80,179000,KS K 3405 규격 및 제조사 족형 매핑,페가수스의 쿠셔닝을 트레일에 맞게 다듬은 하이브리드 러닝화
+524,outdoor,popular,Adidas,Terrex Swift R3 GTX,D,101,0,medium,220,320,일반 아치,74,199000,KS K 3405 규격 및 제조사 족형 매핑,고어텍스 방수 기능을 갖춘 가벼운 하이킹화
+525,outdoor,popular,Asics,Gel-Venture 9,D,101.5,0,high,220,320,일반 아치,78,89000,KS K 3405 규격 및 제조사 족형 매핑,가격 부담이 적은 입문용 트레일·일상 겸용 러닝화
+526,outdoor,popular,New Balance,Fresh Foam X Hierro v8,D,101.5,0,medium,220,320,일반 아치|낮은 아치,76,179000,KS K 3405 규격 및 제조사 족형 매핑,맥시멀 쿠셔닝의 트레일 러닝화
+527,outdoor,popular,Nike,Wildhorse 8,D,101,0,medium,220,320,일반 아치,72,189000,KS K 3405 규격 및 제조사 족형 매핑,거친 지형용 접지력과 보호력을 갖춘 트레일 러닝화
+528,outdoor,popular,Nike,Juniper Trail 2,D,101,0,medium,220,320,일반 아치,74,119000,KS K 3405 규격 및 제조사 족형 매핑,가볍고 가격 부담이 적은 입문용 트레일 러닝화
+529,outdoor,popular,Nike,ACG Mountain Fly 2 Low,D,100.5,0,medium,220,320,일반 아치|높은 아치,80,199000,KS K 3405 규격 및 제조사 족형 매핑,ACG 라인의 가벼운 하이킹·트레일 스니커즈
+530,outdoor,popular,Nike,ACG Lowcate,D,101,0,low,220,320,일반 아치,82,159000,KS K 3405 규격 및 제조사 족형 매핑,고프코어 무드의 로우탑 아웃도어 스니커즈
+601,classic,popular,Converse,Chuck 70 Classic,B,98,0,medium,200,315,일반 아치|높은 아치,96,99000,조원 실측 및 KS 규격,미니멀 룩의 정석이나 벌커나이즈드 구조 특성상 가로 폭이 좁게 나옴
+602,classic,popular,Nike,Killshot 2 Leather,B,98.5,5,low,220,310,일반 아치,94,119000,RunRepeat Lab 및 KS 규격,슬랙스에 잘 어울리는 코트 단화이나 가죽이 얇고 폭이 좁음
+603,classic,wide_comfort,New Balance,990v6 Wide (2E),2E,106,0,high,220,320,낮은 아치|일반 아치|높은 아치,95,319000,RunRepeat Lab 및 KS 규격,비즈니스 캐주얼에 어울리는 디자인과 퓨얼셀 쿠셔닝·2E 와이드 폭 제공
+604,classic,wide_comfort,Dr.Martens,1461 Mono 3-Eye (Soft),E,103.5,0,medium,220,310,일반 아치|높은 아치,90,210000,KS 규격 매핑,둥근 앞코(Round Toe) 족형과 소프트 가죽으로 발볼 여유를 확보한 더비 슈즈
+605,classic,wide_comfort,Reebok,Club C 85 Vintage,E,103,0,medium,200,310,일반 아치|낮은 아치,93,89000,RunRepeat Lab 및 KS 규격,부드러운 가먼트 천연가죽과 여유로운 토박스를 갖춘 가성비 클래식 코트화
+606,classic,popular,Converse,Chuck Taylor All Star Classic,B,98,0,medium,200,315,일반 아치|높은 아치,96,69000,KS K 3405 규격 및 제조사 족형 매핑,캔버스 갑피의 가장 기본적인 클래식 스니커즈로 얇고 가로 폭이 좁음
+607,classic,popular,Converse,Chuck Taylor All Star Hi,B,98,0,medium,200,315,일반 아치|높은 아치,93,79000,KS K 3405 규격 및 제조사 족형 매핑,발목을 덮는 하이탑 캔버스 클래식으로 가로 폭이 좁음
+608,classic,popular,Converse,Jack Purcell,C,99,0,medium,200,315,일반 아치,80,99000,KS K 3405 규격 및 제조사 족형 매핑,스마일 토캡이 포인트인 미니멀 캔버스 단화
+609,classic,popular,Vans,Authentic,D,100,0,medium,200,315,일반 아치,90,69000,KS K 3405 규격 및 제조사 족형 매핑,캔버스 갑피의 가장 기본적인 스케이트화로 가볍고 유연함
+610,classic,popular,Vans,Sk8-Hi,D,100.5,0,medium,200,315,일반 아치|높은 아치,88,99000,KS K 3405 규격 및 제조사 족형 매핑,발목을 감싸는 하이탑 스케이트 스타일
+611,classic,popular,Adidas,Stan Smith,C,99,0,low,200,315,일반 아치,95,119000,KS K 3405 규격 및 제조사 족형 매핑,깔끔한 가죽 단화로 미니멀 룩의 대표 모델이나 갑피가 단단한 편
+612,classic,popular,Adidas,Superstar,C,99,0,low,200,315,일반 아치,94,129000,KS K 3405 규격 및 제조사 족형 매핑,조개 모양 토캡이 특징인 클래식 가죽 단화로 앞코가 단단함
+613,classic,popular,Adidas,Forum Low,C,99,0,low,200,315,일반 아치,84,139000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 갑피와 앵클 스트랩이 특징인 80년대 농구화 감성의 로우탑
+614,classic,popular,Nike,Blazer Mid '77 Vintage,D,100,5,low,200,315,일반 아치|높은 아치,90,139000,KS K 3405 규격 및 제조사 족형 매핑,빈티지한 미드탑 농구화 감성으로 발목을 감싸는 클래식
+615,classic,popular,Nike,Air Max 1,D,100.5,0,medium,200,315,일반 아치,88,189000,KS K 3405 규격 및 제조사 족형 매핑,최초의 에어맥스 모델로 에어 유닛과 슬림한 실루엣의 클래식
+616,classic,popular,Nike,Air Jordan 1 Mid,D,100.5,5,low,200,315,일반 아치|높은 아치,92,159000,KS K 3405 규격 및 제조사 족형 매핑,미드탑 농구화 헤리티지로 가죽이 단단하고 앞코가 좁은 편
+617,classic,popular,Reebok,Classic Leather,D,101,0,medium,200,315,일반 아치,86,99000,KS K 3405 규격 및 제조사 족형 매핑,부드러운 가죽 갑피의 클래식 러닝 헤리티지 단화
+618,classic,popular,Onitsuka Tiger,Tokuten,C,99,5,medium,200,315,일반 아치,80,129000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드와 가죽 조합의 슬림한 복고 트레이너로 폭이 좁은 편
+619,classic,popular,Timberland,6-Inch Premium Boot,D,102,0,low,200,315,일반 아치|높은 아치,93,289000,KS K 3405 규격 및 제조사 족형 매핑,방수 누벅 가죽의 대표 옐로 부츠로 갑피가 단단해 길들이는 시간이 필요
+620,classic,popular,Clarks,Originals Desert Boot,D,101,0,medium,200,315,일반 아치,85,189000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드 갑피와 크레이프 솔의 클래식 데저트 부츠
+621,classic,wide_comfort,Clarks,Originals Wallabee,E,103.5,0,medium,200,315,낮은 아치|일반 아치,85,239000,KS K 3405 규격 및 제조사 족형 매핑,넉넉한 라스트와 부드러운 스웨이드의 모카신 스타일 슈즈
+622,classic,wide_comfort,Dr.Martens,1460 Smooth 8-Eye,E,103,0,low,200,315,일반 아치|높은 아치,92,259000,KS K 3405 규격 및 제조사 족형 매핑,에어쿠션 솔의 대표 8홀 부츠로 가죽이 단단해 길들이는 시간이 필요
+623,classic,wide_comfort,Dr.Martens,1461 Smooth 3-Eye,E,103,0,low,200,315,일반 아치|높은 아치,90,219000,KS K 3405 규격 및 제조사 족형 매핑,에어쿠션 솔의 대표 3홀 더비 슈즈로 라운드 토박스
+624,classic,popular,New Balance,990v6,D,102,0,high,200,315,낮은 아치|일반 아치|높은 아치,94,319000,KS K 3405 규격 및 제조사 족형 매핑,Made in USA 프리미엄 라인으로 퓨얼셀 쿠셔닝과 안정적인 구조
+625,classic,popular,Nike,Dunk High Retro,D,100.5,5,low,200,315,일반 아치|높은 아치,90,159000,KS K 3405 규격 및 제조사 족형 매핑,가죽 갑피의 하이탑 농구화 헤리티지로 발목을 감싸는 클래식
+626,classic,popular,Nike,Blazer Low '77,D,100,5,low,200,315,일반 아치,85,119000,KS K 3405 규격 및 제조사 족형 매핑,깔끔한 로우탑 라인의 70년대 농구화 헤리티지
+627,classic,popular,Nike,Court Legacy Next Nature,D,100.5,0,low,200,315,일반 아치,80,89000,KS K 3405 규격 및 제조사 족형 매핑,테니스화 스타일의 깔끔한 합성가죽 단화
+628,classic,popular,Nike,Air Jordan 4 Retro,D,100.5,5,low,200,315,일반 아치|높은 아치,90,279000,KS K 3405 규격 및 제조사 족형 매핑,메쉬 패널과 윙 디테일이 특징인 조던 클래식으로 갑피가 단단한 편
+629,classic,popular,Nike,Air Jordan 3 Retro,D,100.5,5,low,200,315,일반 아치|높은 아치,86,269000,KS K 3405 규격 및 제조사 족형 매핑,엘리펀트 프린트 포인트의 조던 클래식으로 갑피가 단단한 편
+630,classic,popular,Nike,Terminator Low,D,100,0,low,200,315,일반 아치,82,139000,KS K 3405 규격 및 제조사 족형 매핑,80년대 농구화 감성의 가죽 로우탑 스니커즈
+631,classic,popular,Nike,SB Dunk Low Pro,D,100.5,0,medium,200,315,일반 아치,84,139000,KS K 3405 규격 및 제조사 족형 매핑,쿠션이 보강된 스케이트 보딩용 덩크 로우
+632,classic,popular,Adidas,Rivalry Low,D,100.5,0,low,200,315,일반 아치,78,129000,KS K 3405 규격 및 제조사 족형 매핑,80년대 농구화 감성의 가죽 로우탑 클래식
+633,classic,popular,Adidas,Taekwondo,C,99,5,medium,200,315,일반 아치,78,129000,KS K 3405 규격 및 제조사 족형 매핑,복고 레슬링·태권도화 감성의 슬림한 단화로 폭이 좁은 편
+634,classic,popular,Converse,Chuck 70 Hi,B,98,0,medium,200,315,일반 아치|높은 아치,95,109000,KS K 3405 규격 및 제조사 족형 매핑,쿠션 인솔이 들어간 하이탑 클래식으로 가로 폭이 좁은 편
+635,classic,popular,Converse,Chuck Taylor All Star Lugged 2.0,B,98.5,0,medium,200,315,일반 아치|높은 아치,85,119000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 러그 밑창이 특징인 캔버스 스니커즈
+636,classic,popular,Converse,Chuck Taylor All Star Lift Platform,B,98,0,medium,200,315,일반 아치,84,89000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 플랫폼 밑창으로 키가 커 보이는 캔버스 스니커즈
+637,classic,popular,Converse,Run Star Hike,B,98.5,0,medium,200,315,일반 아치|높은 아치,82,119000,KS K 3405 규격 및 제조사 족형 매핑,지그재그 플랫폼 밑창이 특징인 하이탑 스니커즈
+638,classic,popular,Converse,One Star Academy Pro,B,98.5,0,medium,200,315,일반 아치,78,119000,KS K 3405 규격 및 제조사 족형 매핑,스웨이드 갑피의 별 로고 클래식 로우탑
+639,classic,popular,Vans,Classic Slip-On,D,100,0,medium,200,315,일반 아치,90,79000,KS K 3405 규격 및 제조사 족형 매핑,끈 없이 신는 캔버스 슬립온 클래식
+640,classic,popular,Vans,Era,D,100,0,medium,200,315,일반 아치,86,79000,KS K 3405 규격 및 제조사 족형 매핑,패딩 칼라가 들어간 캔버스 스케이트화
+641,classic,popular,Vans,Style 36,D,100,0,medium,200,315,일반 아치,80,99000,KS K 3405 규격 및 제조사 족형 매핑,올드스쿨과 에라의 요소를 합친 스케이트 스타일
+642,classic,popular,Vans,Half Cab,D,100.5,0,medium,200,315,일반 아치|높은 아치,78,109000,KS K 3405 규격 및 제조사 족형 매핑,하프캡 컷의 스케이트 클래식
+643,classic,popular,Vans,SK8-Low,D,100,0,medium,200,315,일반 아치,82,99000,KS K 3405 규격 및 제조사 족형 매핑,스케이트하이를 낮춘 로우탑 클래식
+644,classic,popular,Reebok,Club C Double,D,101,0,medium,200,315,일반 아치,82,119000,KS K 3405 규격 및 제조사 족형 매핑,두툼한 솔의 청키한 코트 스타일 가죽 스니커즈
