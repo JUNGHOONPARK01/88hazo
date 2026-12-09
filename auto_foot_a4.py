@@ -16,7 +16,7 @@ from datetime import datetime
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-DEFAULT = '/home/maszzang/Desktop/kya/비전텀프/Colmap/project/dense/0'
+DEFAULT = 'dense/0'
 
 
 def read_model(folder):
@@ -92,7 +92,9 @@ def find_quads(image):
     hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
     gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
     masks = [cv2.inRange(hsv, (0, 0, 115), (179, 95, 255)),
-             cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 40, 120)]
+         cv2.inRange(hsv, (0, 0, 215), (179, 30, 255)),
+         cv2.inRange(hsv, (0, 0, 200), (179, 40, 255)),
+         cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 40, 120)]
     quads = []
     for mask in masks:
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
@@ -182,6 +184,38 @@ def foot_measurement_frame(points):
     return points @ rot, rot
 
 
+# 다리 점(110~180 mm 높이)이 발 중앙의 한쪽에 이 비율 이상 있으면 그쪽을 뒤꿈치로 봄.
+LEG_SIDE_SHARE = 0.90
+
+
+def heel_side_from_leg(points, scene_points):
+    """발목 위 다리 점이 발 중앙의 어느 쪽에 모여 있는지로 뒤꿈치 쪽 A4 짧은 변(xmin/xmax)을 정함.
+
+    다리는 뒤꿈치 위에 서 있으므로 다리 점 대부분이 발의 뒤꿈치 쪽 절반에 있습니다.
+    예전 규칙(다리 점 중앙값이 발 중앙에서 발 길이의 20% 이상 떨어져야 함)은 정강이가 앞으로 기울거나
+    발이 크면 정상 자세에서도 실패했습니다 (세트 1: 52.4 mm < 54.4 mm). 방향(어느 쪽 절반)만 봅니다.
+    """
+    lo, hi = np.percentile(points[:,:2], [1,99], axis=0)
+    region = ((scene_points[:,2] > 110) & (scene_points[:,2] < 180)
+              & (scene_points[:,0] > lo[0]-30) & (scene_points[:,0] < hi[0]+30)
+              & (scene_points[:,1] > lo[1]-20) & (scene_points[:,1] < hi[1]+20))
+    leg = scene_points[region]
+    if len(leg) < 100:
+        raise ValueError('뒤꿈치 쪽을 자동 판별할 다리 점이 부족합니다. 발목 위쪽까지 촬영하거나 --heel-edge xmin/xmax를 지정하세요.')
+    center_x = (lo[0]+hi[0])/2
+    share_xmax = float(np.mean(leg[:,0] > center_x))
+    if share_xmax >= LEG_SIDE_SHARE:
+        edge = 'xmax'
+    elif share_xmax <= 1-LEG_SIDE_SHARE:
+        edge = 'xmin'
+    else:
+        raise ValueError(f'다리 점이 발 중앙 양쪽에 섞여 있어(한쪽 {max(share_xmax, 1-share_xmax):.0%}) 뒤꿈치 쪽을 '
+                         '판별하지 못했습니다. --heel-edge xmin/xmax로 지정할 수 있습니다.')
+    return edge, dict(direction_method=f'share of lower-leg points (110..180 mm high) on one half of the foot >= {LEG_SIDE_SHARE:.0%}',
+                      lower_leg_points=len(leg), lower_leg_median_x_mm=round(float(np.median(leg[:,0])),2),
+                      lower_leg_share_on_heel_side=round(max(share_xmax, 1-share_xmax),4))
+
+
 def heel_edge_length(points, scene_points, heel_edge='auto'):
     """Length along A4 X from an ASSUMED heel contact edge to observed toe.
     Heel contact cannot be verified from missing heel geometry. The user must
@@ -196,22 +230,8 @@ def heel_edge_length(points, scene_points, heel_edge='auto'):
                    heel_contact_assumed=True, heel_contact_verified=False,
                    reference='A4 short edge; user-supplied placement constraint')
     if edge == 'auto':
-        lo, hi = np.percentile(points[:,:2], [1,99], axis=0)
-        region = ((scene_points[:,2] > 110) & (scene_points[:,2] < 180)
-                  & (scene_points[:,0] > lo[0]-30) & (scene_points[:,0] < hi[0]+30)
-                  & (scene_points[:,1] > lo[1]-20) & (scene_points[:,1] < hi[1]+20))
-        leg = scene_points[region]
-        if len(leg) < 100:
-            raise ValueError('뒤꿈치 쪽을 자동 판별할 다리 점이 부족합니다. 발목 위쪽까지 촬영하거나 --heel-edge xmin/xmax를 지정하세요.')
-        low_x, high_x = np.percentile(leg[:,0], [10,90])
-        cx = float(np.median(leg[:,0]))
-        center_x = (lo[0]+hi[0])/2
-        span_x = hi[0]-lo[0]
-        if high_x-low_x > 80 or abs(cx-center_x) < .2*span_x:
-            raise ValueError('다리 위치로 뒤꿈치 쪽을 명확히 판별하지 못했습니다. --heel-edge xmin/xmax로 지정할 수 있습니다.')
-        edge = 'xmax' if cx > center_x else 'xmin'
-        details.update(direction_method='median lower-leg X, 110..180 mm high',
-                       lower_leg_points=len(leg), lower_leg_median_x_mm=round(cx,2))
+        edge, leg_details = heel_side_from_leg(points, scene_points)
+        details.update(leg_details)
     else:
         details['direction_method'] = 'explicit user edge'
     heel_x = -148.5 if edge == 'xmin' else 148.5

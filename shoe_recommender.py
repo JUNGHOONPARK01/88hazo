@@ -21,7 +21,7 @@ else:
 plt.rcParams["axes.unicode_minus"] = False
 
 # =====================================================================
-# [1. KS M 6681 기반 기준 상수 및 양말·내부 폭 여유 파라미터]
+# [1. KS M 6681 기반 기준 상수 및 양말·앞코 여유·내부 폭 파라미터]
 # =====================================================================
 ARCH_INPUT_NORMALIZER = {
     "low": "낮은 아치", "낮은 아치": "낮은 아치", "평발": "낮은 아치",
@@ -44,8 +44,14 @@ SOCK_THICKNESS_MM = {
     "thick":  {"length": 2.5, "width": 4.0, "label": "두꺼운 양말"}
 }
 
+# 보행 시 앞코 여유 공간(Toe Room, 권장 10~15mm) 및 착화 핏 선호도 (mm)
+FIT_PREFERENCE_MM = {
+    "snug":    {"length": 7.0,  "label": "딱 맞는 핏"},
+    "regular": {"length": 12.0, "label": "표준 여유 핏"},
+    "relaxed": {"length": 17.0, "label": "넉넉한 핏"}
+}
+
 # KS M 6681 맨발 기준 대비 신발 라스트 내부 폭 설계 여유 (mm)
-# (길이 방향 앞코 여유는 KS M 6681 표기 사이즈 자체에 이미 포함되어 있어 중복 가산하지 않음)
 INTERNAL_WIDTH_CLEARANCE_MM = 2.5
 
 # KS M 6681 공식 발길이 1mm당 발볼 비례 계수 (5mm당 1.25mm 증가)
@@ -109,14 +115,15 @@ def load_shoe_database(csv_path="shoes_db.csv"):
     return database
 
 
-def get_base_shoe_size(length_mm, sock_type="normal"):
+def get_base_shoe_size(length_mm, sock_type="normal", fit_preference="regular"):
     """
-    KS M 6681 기준 기본 사이즈 산출 (200~320mm, 5mm 단위)
-    - 제조사 규격에 앞코 여유가 이미 포함되므로 맨발 길이 + 양말 두께만 반영
-    - 기본 사이즈가 맨발 실측 길이보다 작아지지 않도록 올림 하한(min_bare_size) 보장
+    KS M 6681 및 생체역학 앞코 여유(Toe Room) 기반 기본 사이즈 산출 (200~320mm, 5mm 단위)
+    - 맨발 길이 + 양말 두께 + 보행 시 앞코 여유(기본 +12.0mm)를 합산해 5mm 단위 반올림
+    - 예시: 230mm 맨발 + 일반 양말(1.5mm) + 표준 여유(12.0mm) = 243.5mm -> 기본 245mm
     """
     sock = SOCK_THICKNESS_MM.get(sock_type, SOCK_THICKNESS_MM["normal"])
-    effective_length = length_mm + sock["length"]
+    fit = FIT_PREFERENCE_MM.get(fit_preference, FIT_PREFERENCE_MM["regular"])
+    effective_length = length_mm + sock["length"] + fit["length"]
     min_bare_size = int(math.ceil(length_mm / 5.0) * 5)
     rounded_size = int(math.floor((effective_length + 2.5) / 5.0) * 5)
     size = max(min_bare_size, rounded_size)
@@ -127,15 +134,16 @@ def get_base_shoe_size(length_mm, sock_type="normal"):
 # [2. KS M 6681 적합도 점수 계산 및 3-슬롯 추천 알고리즘]
 # =====================================================================
 def evaluate_shoe_compatibility(shoe, foot_profile):
-    """2D/3D 공통 발 정보 + 양말 두께 + 신발 내부 폭 여유 기반 사이즈 및 적합도 산출"""
+    """2D/3D 공통 발 정보 + 양말 두께 + 앞코 여유 + 내부 폭 여유 기반 사이즈 및 적합도 산출"""
     length_mm = foot_profile["length_mm"]
     width_mm = foot_profile["width_mm"]
     arch_type = normalize_arch_label(foot_profile.get("arch_type"))
     instep_mm = foot_profile.get("instep_height_mm")
     sock_type = foot_profile.get("sock_type", "normal")
+    fit_pref = foot_profile.get("fit_preference", "regular")
     sock = SOCK_THICKNESS_MM.get(sock_type, SOCK_THICKNESS_MM["normal"])
 
-    base_size = get_base_shoe_size(length_mm, sock_type)
+    base_size = get_base_shoe_size(length_mm, sock_type, fit_pref)
 
     # 착화 시 유효 발볼 (맨발 계측 발볼 + 양말 두께)
     effective_width_mm = width_mm + sock["width"]
@@ -306,9 +314,11 @@ def recommend_shoes(foot_profile, csv_path="shoes_db.csv", target_situation="all
     length_mm = foot_profile["length_mm"]
     width_mm = foot_profile["width_mm"]
     sock_type = foot_profile.get("sock_type", "normal")
+    fit_pref = foot_profile.get("fit_preference", "regular")
     sock = SOCK_THICKNESS_MM.get(sock_type, SOCK_THICKNESS_MM["normal"])
+    fit = FIT_PREFERENCE_MM.get(fit_pref, FIT_PREFERENCE_MM["regular"])
 
-    base_size = get_base_shoe_size(length_mm, sock_type)
+    base_size = get_base_shoe_size(length_mm, sock_type, fit_pref)
 
     # KS M 6681 남자용 D등급(표준) 기준선: 260mm 기준 100.0mm, 5mm당 1.25mm 증감
     std_ks_d_width = 100.0 + KS_M_6681_WIDTH_SLOPE * (length_mm - 260.0)
@@ -338,6 +348,8 @@ def recommend_shoes(foot_profile, csv_path="shoes_db.csv", target_situation="all
             "effective_width_mm": round(width_mm + sock["width"], 1),
             "sock_label": sock["label"],
             "sock_width_mm": sock["width"],
+            "fit_label": fit["label"],
+            "fit_allowance_mm": fit["length"],
             "instep_height_mm": foot_profile.get("instep_height_mm"),
             "arch_type": normalize_arch_label(foot_profile.get("arch_type")),
             "base_size_mm": base_size,
@@ -411,10 +423,10 @@ def show_visual_recommendation_cards(report, situation_key="daily"):
 
         header_text = (
             f"{sit_title} 맞춤형 추천 결과 (KS M 6681 기준 · {s['total_db_count']}종 DB)\n"
-            f"[맨발 계측] 길이 {s['length_mm']}mm · 발볼 {s['width_mm']}mm ({s['sock_label']} 적용 시 {s['effective_width_mm']}mm)  "
+            f"[맨발 계측] 길이 {s['length_mm']}mm · 발볼 {s['width_mm']}mm ({s['fit_label']} · {s['sock_label']} → 기본 {s['base_size_mm']}mm)  "
             f"|  아치: {s['arch_type']}"
         )
-        fig.suptitle(header_text, fontsize=13.5, fontweight="bold", y=0.96, color="#1A2530")
+        fig.suptitle(header_text, fontsize=13.2, fontweight="bold", y=0.96, color="#1A2530")
 
         for b_idx, btn in enumerate(buttons):
             if b_idx == state["idx"]:
@@ -533,11 +545,12 @@ def show_visual_recommendation_cards(report, situation_key="daily"):
 # =====================================================================
 if __name__ == "__main__":
     sample_foot_profile = {
-        "length_mm": 251.0,          # 맨발 측정 길이 (mm)
-        "width_mm": 103.0,           # 맨발 측정 발볼 (mm)
-        "arch_type": "Low",          # YOLO 출력 ('Low' -> '낮은 아치')
-        "instep_height_mm": 66.0,    # 3D 복원 발등 높이 (2D 단독 시 None)
-        "sock_type": "normal"        # 양말 두께 선택: 'thin' / 'normal' / 'thick'
+        "length_mm": 230.0,          # 맨발 측정 길이 (mm)
+        "width_mm": 96.0,            # 맨발 측정 발볼 (mm)
+        "arch_type": "Normal",       # YOLO 출력 ('Low' / 'Normal' / 'High')
+        "instep_height_mm": 58.0,    # 3D 복원 발등 높이 (2D 단독 시 None)
+        "sock_type": "normal",       # 양말 두께: 'thin' / 'normal' / 'thick'
+        "fit_preference": "regular"  # 착화 핏: 'snug'(+7mm) / 'regular'(+12mm) / 'relaxed'(+17mm)
     }
 
     report = recommend_shoes(sample_foot_profile)
@@ -547,7 +560,7 @@ if __name__ == "__main__":
     print(f"   [KS M 6681 기반 5대 카테고리({s['total_db_count']}종) 역할별 3-슬롯 추천 리포트]")
     print("======================================================================================")
     print(f"• 맨발 계측 : 길이 {s['length_mm']}mm | 발볼 {s['width_mm']}mm | 발등높이 {s['instep_height_mm']}mm | 아치 '{s['arch_type']}'")
-    print(f"• 착화 보정 : {s['sock_label']} (+{s['sock_width_mm']}mm) -> 유효 발볼 {s['effective_width_mm']}mm | 기본 사이즈 {s['base_size_mm']}mm")
+    print(f"• 착화 보정 : {s['fit_label']}(+{s['fit_allowance_mm']}mm) + {s['sock_label']}(+{s['sock_width_mm']}mm) -> 기본 사이즈 {s['base_size_mm']}mm")
     print(f"• 체형 진단 : {s['foot_width_type']}")
     print("======================================================================================\n")
 

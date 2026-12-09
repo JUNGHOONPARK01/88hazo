@@ -573,9 +573,7 @@ def corner_error_propagation(image, corners, kind='side', pixel_scenarios=(2.0, 
                 return None
             value, _ = side_length(mask)
         else:
-            if dims[1] <= dims[0]:
-                return None
-            value, _ = top_width(mask)
+            value, _ = top_width(mask)    # 가로 사진도 top_width 안에서 돌려서 잼
         return float(value) if value is not None else None
     baseline = measure(q); results = []; directions = ((1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0))
     for delta in pixel_scenarios:
@@ -835,7 +833,9 @@ def side_view_quality(mask):
     return (True, 'side_profile_verified')
 # L02 윤곽선 / L05 수직 투영
 def side_endpoints(mask, return_info=False):
-    """Actual side-silhouette endpoints; skip a cropped ankle only when supported."""
+    """Actual side-silhouette endpoints; skip a cropped ankle only when supported.
+    Capture rule (integration): if exactly one end touches the A4 border at foot level,
+    that end is the heel placed on the A4 edge and the edge itself is the endpoint."""
     h, w = mask.shape
     roi = np.zeros_like(mask)
     roi[int(.30 * h):int(.91 * h)] = mask[int(.30 * h):int(.91 * h)]
@@ -849,6 +849,7 @@ def side_endpoints(mask, return_info=False):
 
     left_x, right_x = int(contour[:, 0].min()), int(contour[:, 0].max())
     mode = 'outer_contour_left_right_perpendicular_to_a4'
+    heel_edge_x = None
     if left_x <= 3 or right_x >= w - 4:
         # A leg that continues beyond the photograph can touch an x-border,
         # although the heel and the toe can still be visible on lower rows.
@@ -857,28 +858,54 @@ def side_endpoints(mask, return_info=False):
         y_floor = int(np.max(yy))
         y_cut = max(int(.30 * h) + 8, int(np.min(yy) + .30 * (y_floor - np.min(yy))))
         lower = contour[(yy >= y_cut + 4) & (yy < int(.91 * h) - 4)]
-        if len(lower) < 80:
-            return None
-        lower_left, lower_right = int(lower[:, 0].min()), int(lower[:, 0].max())
-        # An endpoint on the image boundary is not actually observed: never
-        # manufacture a measurement by replacing it with the image border.
-        if lower_left <= 3 or lower_right >= w - 4:
-            return None
-        if lower_right - lower_left < .76 * (right_x - left_x):
-            return None
-        # Reject a new end that exists only because the ankle ROI was cut.
-        for x in (lower_left, lower_right):
-            near = lower[np.abs(lower[:, 0] - x) <= 3]
-            if len(near) < 3 or np.median(near[:, 1]) <= y_cut + 9:
+        recovered = len(lower) >= 80
+        if recovered:
+            lower_left, lower_right = int(lower[:, 0].min()), int(lower[:, 0].max())
+            recovered = not (lower_left <= 3 or lower_right >= w - 4) and \
+                lower_right - lower_left >= .76 * (right_x - left_x)
+        if recovered:
+            # Reject a new end that exists only because the ankle ROI was cut.
+            for x in (lower_left, lower_right):
+                near = lower[np.abs(lower[:, 0] - x) <= 3]
+                if len(near) < 3 or np.median(near[:, 1]) <= y_cut + 9:
+                    recovered = False
+        if recovered:
+            contour = lower
+            left_x, right_x = lower_left, lower_right
+            mode = 'lower_foot_silhouette_excluding_cropped_ankle'
+        else:
+            # Capture rule: the heel is placed exactly on a short A4 edge.
+            # If ONLY ONE end touches the rectified A4 border at foot level,
+            # that end is the heel and the A4 edge itself is the endpoint.
+            # Both ends on the border (e.g. a toe cropped off the paper) -> no measurement.
+            foot_rows = (yy >= y_cut + 4) & (yy < int(.91 * h) - 4)
+            touch_left = bool(np.any(foot_rows & (contour[:, 0] <= 3)))
+            touch_right = bool(np.any(foot_rows & (contour[:, 0] >= w - 4)))
+            if touch_left == touch_right:
                 return None
-        contour = lower
-        left_x, right_x = lower_left, lower_right
-        mode = 'lower_foot_silhouette_excluding_cropped_ankle'
+            inner = contour[foot_rows & (contour[:, 0] > 3) & (contour[:, 0] < w - 4)]
+            if len(inner) < 80:
+                return None
+            if touch_left:
+                heel_edge_x, left_x, right_x = 0, 0, int(inner[:, 0].max())
+                if right_x >= w - 4:
+                    return None
+            else:
+                heel_edge_x, left_x, right_x = w - 1, int(inner[:, 0].min()), w - 1
+                if left_x <= 3:
+                    return None
+            contour = contour[foot_rows]
+            mode = 'heel_on_a4_edge_rule'
 
     if right_x - left_x < 50:
         return None
     ends = []
     for x in (left_x, right_x):
+        if x == heel_edge_x:
+            # Heel = A4 edge (capture rule): y = median of the foot contour on that border.
+            border = contour[(contour[:, 0] <= 3) if x == 0 else (contour[:, 0] >= w - 4)]
+            ends.append((int(x), int(np.median(border[:, 1]))))
+            continue
         nearby = contour[np.abs(contour[:, 0] - x) <= 2]
         exact = nearby[nearby[:, 0] == x]
         if len(exact) == 0:
@@ -888,6 +915,7 @@ def side_endpoints(mask, return_info=False):
         ends.append((int(pt[0]), int(pt[1])))
     left, right = ends
     info = {'method': mode, 'left_xy': list(left), 'right_xy': list(right),
+            'heel_on_a4_edge': heel_edge_x is not None,
             'a4_reference': 'rectified_bottom_long_edge',
             'projection_x': [left_x, right_x], 'projected_distance_px': right_x - left_x,
             'note': 'A4 평면 투영 길이. 이미지 경계에서 잘린 발끝은 복원하지 않음'}
@@ -910,6 +938,31 @@ def detect_paper(image):
     if result.accepted and _paper_proof(image, result.corners) is not None:
         q = result.corners
     return (order_quad(q), {'score': round(score, 2), 'method': source, 'refined': bool(result.accepted), 'refinement': result.reason})
+# ---------------------------------------------------------------------------------------------
+# A4 검출 교체: 아래 detect_paper가 위의 원래 detect_paper를 대신합니다.
+# A4 검출은 a4_detect/ 폴더의 코드(FootFusion a4_core)를 쓰고, 돌려주는 형식은 원래와 같습니다.
+# 원래 검출로 되돌리려면 아래 detect_paper 정의를 지우면 됩니다(원래 함수는 detect_paper_legacy).
+detect_paper_legacy = detect_paper
+_A4_DETECT = None
+def _a4_detect():
+    global _A4_DETECT
+    if _A4_DETECT is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('footframe_a4_detect', ROOT / 'a4_detect' / 'a4_detect.py')
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        _A4_DETECT = module
+    return _A4_DETECT
+def detect_paper(image):
+    if image is None or image.ndim != 3 or image.shape[2] != 3:
+        raise DetectionFailure('색상 이미지가 필요합니다')
+    # 이 프로그램은 위 사진에서만 A4를 찾으므로 view='top'으로 검출합니다.
+    r = _a4_detect().find_a4(image, view='top')
+    if not r['found'] or not r['passed']:
+        raise DetectionFailure(f"A4를 확인하지 못했습니다 ({r.get('reason')}).")
+    score = r.get('score')
+    q = np.asarray(r['corners'], dtype=np.float64)
+    return (order_quad(q), {'score': round(float(score), 2) if score is not None else 1.0, 'method': f"a4_detect:{r.get('route')}",
+                            'refined': False, 'refinement': str(r.get('reason')), 'geometry': r.get('geometry')})
 # L05 Homography
 def rectify(image, quad, px_per_mm=2.0):
     q = order_quad(quad).astype(np.float32); lens = np.linalg.norm(q - np.roll(q, -1, axis=0), axis=1)
@@ -927,6 +980,8 @@ class FrameAnalysis:
     view_id: str; kind: str; accepted: bool; mm: float | None; reason: str; corner_score: float | None
     refined: bool; paper_corners: list | None; mask_pixels: int; image: np.ndarray | None = None
     measurement_class: str = 'verified_plane'; endpoint_info: dict | None = None
+    top_length_mm: float | None = None; top_length_info: dict | None = None
+    a4_outline_mask: str | None = None      # 위 사진 발 윤곽 PNG 파일 이름 (3D 점군 정리용)
     def json(self):
         d = asdict(self); d.pop('image', None)
         return d
@@ -966,16 +1021,106 @@ def refine_side_toe_mask(rect, original_mask):
         return original_mask
     return expanded
 # L02 영상 분할 / L05 좌표
-# L02 Contour / L05 orthogonal projection: forefoot left/right extrema, same principle as side length.
-def top_endpoints(mask, return_info=False):
-    """Find both real forefoot boundary points on the SAME horizontal row.
+# 폭을 찾는 구간: 발끝에서 뒤꿈치 쪽으로 '보이는 발 길이'의 15~45%.
+# (예전: A4 위쪽 14~40% 고정 -> 발이 짧을수록 발끝 가까운 곳만 보게 되어 폭이 작게 나왔음)
+WIDTH_BAND_FROM_TOE = (0.15, 0.45)
 
-    Unlike independent left/right extrema, joining these two points is
-    parallel to the image x-axis, without changing the measured coordinate
-    system or introducing artificial points outside the foot mask.
+
+def _heel_end(m, tolerance_frac=0.05):
+    """긴 변이 세로인 위 사진 마스크에서 A4 짧은 변에 붙은 끝('top'/'bottom')과 발 성분을 돌려줌.
+    top_length()와 같은 규칙: 정확히 한쪽 끝만 종이 끝에서 5% 이내여야 그쪽을 뒤꿈치로 봄."""
+    H = m.shape[0]
+    clean = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(clean)
+    if n <= 1:
+        return None, None
+    comp = labels == (1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA])))
+    rows = np.flatnonzero(comp.any(axis=1))
+    gap_top, gap_bottom = int(rows[0]), H - 1 - int(rows[-1])
+    tol = int(round(tolerance_frac * H))
+    if (gap_top <= tol) != (gap_bottom <= tol):
+        return ('top' if gap_top <= tol else 'bottom'), comp
+    return None, comp
+
+
+def top_view_up(mask):
+    """위 사진 마스크를 'A4 긴 변 세로 + 발끝 위쪽'으로 돌림 (가로·거꾸로 찍은 사진도 같은 방식으로 측정).
+
+    돌려줌: (mask_up, to_rect, info). to_rect(x, y)는 mask_up 좌표를 원래 펴진(rectified) 마스크 좌표로 되돌림.
+    뒤꿈치 쪽을 정할 수 없으면 mask_up 이 None.
     """
     h, w = mask.shape
-    y0, y1 = int(h * .14), int(h * .40)
+    rotated = w > h                       # 종이가 가로로 찍힘 -> 시계 방향 90도
+    m = cv2.rotate(mask, cv2.ROTATE_90_CLOCKWISE) if rotated else mask
+    H, W = m.shape
+    end, comp = _heel_end(m)
+    if end is None and comp is not None and rotated:
+        # 가로 사진은 방향을 꼭 알아야 하므로, 두 끝 간격이 확실히 다르면 가까운 쪽을 뒤꿈치로 봄
+        rows = np.flatnonzero(comp.any(axis=1))
+        gap_top, gap_bottom = int(rows[0]), H - 1 - int(rows[-1])
+        if abs(gap_top - gap_bottom) > 0.02 * H:
+            end = 'top' if gap_top < gap_bottom else 'bottom'
+    if end is None:
+        if rotated:
+            return None, None, {'reason': 'heel_end_ambiguous_landscape'}
+        end = 'bottom'                    # 세로 사진: 기존 가정(발끝 위쪽) 그대로
+    flip = end == 'top'                   # 뒤꿈치가 위쪽 -> 180도 돌려 발끝을 위로
+    if flip:
+        m = cv2.rotate(m, cv2.ROTATE_180)
+
+    def to_rect(x, y):
+        if flip:
+            x, y = W - 1 - x, H - 1 - y
+        if rotated:
+            x, y = y, h - 1 - x
+        return int(x), int(y)
+    return m, to_rect, {'rotated_90_for_measurement': rotated, 'flipped_180_for_measurement': flip}
+
+
+def a4_outline_mask(mask, quad):
+    """3D 점군 정리(run_all.py -> outline_cleanup.py)에 쓰는 위 사진 발 윤곽.
+
+    1 px = 1 mm, 크기 (210, 297). x = 뒤꿈치 쪽 A4 짧은 변에서의 거리, y = Z가 위인 오른손 좌표
+    (3D A4 좌표에서 뒤꿈치 변을 x = -148.5 쪽에 두었을 때와 같은 방향). 뒤꿈치 쪽을 정할 수 없으면 None.
+    """
+    up, _, _ = top_view_up(mask)
+    if up is None or up.shape != (594, 420):
+        return None
+    u = cv2.resize(up, (210, 297), interpolation=cv2.INTER_AREA) > 127   # 발끝 위, 1 mm/px
+    canon = np.ascontiguousarray(u[::-1, ::-1].T)                         # [y, x], x는 뒤꿈치에서 0
+    q = order_quad(quad)
+    x, y = q[:, 0], q[:, 1]
+    if float(np.dot(x, np.roll(y, -1)) - np.dot(np.roll(x, -1), y)) < 0:
+        canon = canon[::-1, :]            # 꼭짓점 순서가 반시계면 펴진 사진이 거울상 -> 되돌림
+    return np.uint8(canon) * 255
+
+
+# L02 Contour / L05 orthogonal projection: forefoot left/right extrema, same principle as side length.
+def top_endpoints(mask, return_info=False):
+    """Find both real forefoot boundary points on the SAME row across the foot.
+
+    Unlike independent left/right extrema, joining these two points is
+    parallel to the A4 short edge, without changing the measured coordinate
+    system or introducing artificial points outside the foot mask.
+    The mask is turned toes-up first (top_view_up), and the search band follows the
+    foot: WIDTH_BAND_FROM_TOE of the visible foot length behind the toe tip.
+    Returned points are in the rectified mask's own coordinates.
+    """
+    oriented, to_rect, orient = top_view_up(mask)
+    if oriented is None:
+        return None
+    mask = oriented
+    h, w = mask.shape
+    clean = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(clean)
+    if n <= 1:
+        return None
+    foot_rows = np.flatnonzero((labels == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))).any(axis=1))
+    toe_y, foot_px = int(foot_rows[0]), int(foot_rows[-1] - foot_rows[0])
+    if foot_px < 100:
+        return None
+    y0 = toe_y + int(round(WIDTH_BAND_FROM_TOE[0] * foot_px))
+    y1 = toe_y + int(round(WIDTH_BAND_FROM_TOE[1] * foot_px))
     roi = np.zeros_like(mask)
     roi[y0:y1] = mask[y0:y1]
     roi = cv2.morphologyEx(roi, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
@@ -995,31 +1140,68 @@ def top_endpoints(mask, return_info=False):
             rows.append((int(xx[-1] - xx[0]), int(y), int(xx[0]), int(xx[-1])))
     if len(rows) < 30:
         return None
-    # Only the front 40% of the A4: do not choose a wide ankle row near 48%.
+    # Only the forefoot band behind the toe: do not choose a wide ankle row.
     # Widest horizontal chord in the forefoot, not two unrelated extrema.
     # Ties choose the row closest to the centre of the eligible rows.
     center_y = float(np.median([row[1] for row in rows]))
     width_px, y, lx, rx = max(rows, key=lambda row: (row[0], -abs(row[1] - center_y)))
     if width_px < 70:
         return None
-    left, right = (lx, y), (rx, y)
+    left, right = to_rect(lx, y), to_rect(rx, y)
     info = {'method': 'forefoot_same_row_horizontal_contour_width',
             'left_xy': list(left), 'right_xy': list(right),
-            'a4_reference': 'rectified_horizontal_short_edge',
+            'a4_reference': 'rectified_short_edge_direction',
             'projection_x': [lx, rx], 'projected_distance_px': width_px,
-            'same_row_y': y}
+            'same_row_y': y, 'row_frame': 'toes_up_mask',
+            'band_from_toe': list(WIDTH_BAND_FROM_TOE),
+            'row_mm_behind_toe': round((y - toe_y) / 2.0, 1), **orient}
     return (left, right, info) if return_info else (left, right)
 
 
 def top_width(mask, px_per_mm=2.0):
-    endpoints = top_endpoints(mask)
+    endpoints = top_endpoints(mask, return_info=True)
     if endpoints is None:
         return None, 'forefoot_contour_not_separable'
-    (lx, _), (rx, _) = endpoints
-    width = (rx-lx)/px_per_mm
+    width = endpoints[2]['projected_distance_px']/px_per_mm
     if not 35 <= width <= 165:
         return None, 'width_out_of_physical_range'
     return float(width), 'forefoot_horizontal_same_row_contour_width'
+
+def top_length(mask):
+    """A4 short heel edge to most anterior visible toe, along the long axis."""
+    h, w = mask.shape
+    # Work with the long A4 axis vertical, regardless of photo orientation.
+    rotated = w > h
+    m = cv2.rotate(mask, cv2.ROTATE_90_CLOCKWISE) if rotated else mask
+    H, W = m.shape
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(m)
+    if n <= 1:
+        return None, {'reason': 'foot_mask_empty'}
+    component = labels == (1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA])))
+    yy, xx = np.where(component)
+    if len(yy) < .045 * H * W or np.ptp(yy) < .30 * H:
+        return None, {'reason': 'foot_contour_too_small'}
+    # The heel is assumed flush with a short A4 edge. Permit a small gap
+    # caused by imperfect skin segmentation, but never guess an ambiguous edge.
+    lo, hi = int(yy.min()), int(yy.max())
+    gap_top, gap_bottom = lo, H - 1 - hi
+    tolerance = int(round(.05 * H))
+    if (gap_top <= tolerance) == (gap_bottom <= tolerance):
+        return None, {'reason': 'heel_edge_ambiguous_or_toe_cropped'}
+    heel_y, toe_y = (0, hi) if gap_top <= tolerance else (H - 1, lo)
+    length = abs(toe_y - heel_y) * 297.0 / (H - 1)
+    if not 120 <= length <= 297:
+        return None, {'reason': 'length_out_of_physical_range'}
+    toe_x = int(np.median(xx[yy == toe_y]))
+    heel_rows = yy <= lo + 8 if heel_y == 0 else yy >= hi - 8
+    heel_x = int(np.median(xx[heel_rows]))
+    def original(x, y):
+        return [int(y), int(h - 1 - x)] if rotated else [int(x), int(y)]
+    return round(length, 2), {'method': 'top_a4_heel_edge_to_toe',
+        'heel_xy': original(heel_x, heel_y), 'toe_xy': original(toe_x, toe_y),
+        'heel_contact_assumed': True, 'heel_contact_verified': False,
+        'long_axis': 'x' if rotated else 'y', 'length_mm': round(length, 2)}
 
 def side_length(mask, px_per_mm=2.0):
     h, w = mask.shape; endpoints = side_endpoints(mask)
@@ -1035,6 +1217,10 @@ def analyze_frame(bgr, kind, view_id, debug_callback=None, validate=False):
     im = resize_image(bgr)
     if debug_callback is not None:
         debug_callback(view_id, kind, 'resized', im, None, None, None)
+    if kind == 'side':
+        # Side photos are reserved for independent YOLO arch inference.
+        return FrameAnalysis(view_id, kind, False, None, 'arch_only_no_a4_measurement',
+                             None, False, None, 0, im, 'arch_only')
     try:
         quad, info = detect_paper(im)
         if kind == 'side':
@@ -1053,10 +1239,8 @@ def analyze_frame(bgr, kind, view_id, debug_callback=None, validate=False):
         if debug_callback is not None:
             debug_callback(view_id, kind, 'mask', im, quad, rect, mask)
         if kind == 'top':
-            if dim[1] <= dim[0]:
-                mm, reason = (None, 'paper_orientation_not_suitable_for_top')
-            else:
-                mm, reason = top_width(mask)
+            # 가로로 찍힌 사진도 top_width 안에서 발끝이 위로 오게 돌려서 잼 (예전: 가로면 거절)
+            mm, reason = top_width(mask)
         elif dim[0] <= dim[1]:
             mm, reason = (None, 'paper_orientation_not_suitable_for_side')
         else:
@@ -1086,7 +1270,8 @@ def analyze_frame(bgr, kind, view_id, debug_callback=None, validate=False):
             cv2.line(overlay, tuple(np.rint(a).astype(int)), tuple(np.rint(b).astype(int)), (255, 90, 0), 4, cv2.LINE_AA)
             cv2.line(overlay, tuple(np.rint(b).astype(int)), tuple(np.rint(quad[2]).astype(int)), (255, 40, 190), 2, cv2.LINE_AA)
         accepted = mm is not None and cls != 'extrapolated_bottom_edge_provisional'
-        return FrameAnalysis(view_id, kind, accepted, round(mm, 2) if mm is not None else None, reason, info['score'], info['refined'], quad.round(1).tolist(), int(np.count_nonzero(mask)), overlay, cls, details)
+        top_mm, top_info = top_length(mask) if kind == 'top' else (None, None)
+        return FrameAnalysis(view_id, kind, accepted, round(mm, 2) if mm is not None else None, reason, info['score'], info['refined'], quad.round(1).tolist(), int(np.count_nonzero(mask)), overlay, cls, details, top_mm, top_info)
     except (DetectionFailure, cv2.error, ValueError) as exc:
         if kind == 'side' and isinstance(exc, DetectionFailure):
             partial = infer_occluded_side_paper(im); partial_uncertainty = None
@@ -1126,10 +1311,17 @@ def analyze_batch(tops, sides, debug_callback=None, validate=False):
         items.append(analyze_frame(im, 'top', f'top-{i + 1}', debug_callback=debug_callback, validate=validate))
     for i, im in enumerate(sides):
         items.append(analyze_frame(im, 'side', f'side-{i + 1}', debug_callback=debug_callback, validate=validate))
-    res = {}
-    for kind, key in [('top', 'width'), ('side', 'length')]:
-        obs = [Observation(o.view_id, key, o.mm if o.mm is not None else 0.0, o.corner_score is not None, o.mask_pixels > 0, o.accepted, 0.0) for o in items if o.kind == kind]
-        r = fuse(obs); res[key] = r.as_dict()
+    top_items = [o for o in items if o.kind == 'top']
+    width_obs = [Observation(o.view_id, 'width', o.mm or 0.0,
+                             o.corner_score is not None, o.mask_pixels > 0,
+                             o.accepted, 0.0) for o in top_items]
+    top_obs = [Observation(o.view_id, 'length', o.top_length_mm or 0.0,
+                           o.corner_score is not None, o.mask_pixels > 0,
+                           o.measurement_class == 'verified_plane', 0.0)
+               for o in top_items]
+    top_result = fuse(top_obs).as_dict()
+    res = {'width': fuse(width_obs).as_dict(), 'top_length': top_result,
+           'length': {**top_result, 'source': 'top_a4_heel_edge'}}
     return (items, res)
 @dataclass(frozen=True)
 class Observation:
@@ -1180,7 +1372,7 @@ def fuse(observations: Sequence[Observation], *, min_consensus=2) -> FusionResul
     estimate = float(np.sum(weights * arr)); spread = float(np.ptp(arr)) if len(arr) > 1 else 0.0
     return FusionResult(estimate, 'provisional' if len(candidates) < 3 else 'cross_view_consistent', [o.view_id for o in candidates], rejects, spread, {o.view_id: o.mm for o in observations})
 # L09 CNN 분류 개념 + 사용자 YOLO 모델
-def analyze_arch(sides, weights):
+def analyze_arch(sides, weights, indices=None):
     if not weights.is_file():
         return {'status': 'weights_missing', 'observations': []}
     try:
@@ -1198,6 +1390,8 @@ def analyze_arch(sides, weights):
         return {'status': 'model_load_failed', 'detail': str(exc), 'observations': []}
     observations = []
     for index, image in enumerate(sides, 1):
+        if indices is not None and index not in indices:
+            continue
         name = f'side-{index}'
         try:
             result = model.predict(image, conf=0.25, imgsz=640, verbose=False)[0]
@@ -1233,18 +1427,32 @@ def measure_overlay(rect, mask, kind):
         ends = top_endpoints(mask)
         if ends is not None:
             (xl, yl), (xr, yr) = ends
-            # Both REAL forefoot contour endpoints are on the same image row.
+            # Both REAL forefoot contour endpoints are on the same row of the toes-up
+            # mask: a row here, or a column when the paper was photographed landscape.
             # Draw the direct endpoint-to-endpoint segment. No perpendicular
             # projection onto the A4 baseline is used for the width overlay.
-            assert yl == yr, 'Forefoot width endpoints must be horizontally aligned'
+            assert yl == yr or xl == xr, 'Forefoot width endpoints must lie across the A4 short edge'
             cv2.line(image, (xl, yl), (xr, yr), (0, 0, 225), 3, cv2.LINE_AA)
             for x, y in ends:
                 cv2.circle(image, (x, y), 7, (255, 255, 255), -1, cv2.LINE_AA)
                 cv2.circle(image, (x, y), 5, (0, 0, 230), -1, cv2.LINE_AA)
-            label_y = max(24, yl - 15)
-            cv2.putText(image, f'{(xr-xl)/2:.2f} mm',
-                        (max(5, (xl+xr)//2-53), label_y),
+            width_mm = (abs(xr - xl) + abs(yr - yl)) / 2
+            if yl == yr:
+                label_xy = (max(5, (xl+xr)//2-53), max(24, yl - 15))
+            else:
+                label_xy = (min(w - 115, xl + 12), max(24, (yl + yr)//2))
+            cv2.putText(image, f'{width_mm:.2f} mm', label_xy,
                         cv2.FONT_HERSHEY_SIMPLEX, .49, (0, 0, 225), 2, cv2.LINE_AA)
+        length, info = top_length(mask)
+        if length is not None:
+            heel = tuple(info['heel_xy']); toe = tuple(info['toe_xy'])
+            # Draw the projected longitudinal distance, not a diagonal chord.
+            start = (heel[0], toe[1]) if info['long_axis'] == 'x' else (toe[0], heel[1])
+            cv2.line(image, heel, start, (255, 160, 0), 2, cv2.LINE_AA)
+            cv2.line(image, start, toe, (255, 100, 0), 2, cv2.LINE_AA)
+            for pt in (start, toe):
+                cv2.circle(image, pt, 5, (255, 100, 0), -1)
+            cv2.putText(image, f'L: {length:.2f} mm', (8, 23), cv2.FONT_HERSHEY_SIMPLEX, .55, (255, 100, 0), 2, cv2.LINE_AA)
     else:
         endpoints = side_endpoints(mask)
         if endpoints is not None:
@@ -1276,6 +1484,14 @@ def panel(image, name, size=(360, 230)):
 # L01 영상 합성 및 시각화
 def stage_sheet(frame, stages, arch=None):
     source = stages.get('resized')
+    if frame.kind == 'side':
+        status = str(arch.get('label') or arch.get('status', 'none')) if arch else 'not selected / unavailable'
+        overlay = arch.get('overlay') if arch else None
+        # Keep the same sheet dimensions for all_stages.jpg concatenation.
+        imgs = [panel(source, '01 ORIGINAL'), panel(overlay, '02 YOLO: ' + status),
+                panel(None, '03 ARCH ONLY'), panel(None, 'A4 NOT REQUIRED'),
+                panel(None, 'NO LENGTH / WIDTH MEASUREMENT'), panel(None, 'SIDE VIEW')]
+        return cv2.vconcat([cv2.hconcat(imgs[:3]), cv2.hconcat(imgs[3:])])
     quad = stages.get('quad'); rect = stages.get('rectified'); mask = stages.get('mask')
     status = 'A4 LOWER-RIGHT ESTIMATED' if frame.measurement_class == 'extrapolated_bottom_edge_provisional' else 'A4 INFERRED / LENGTH ESTIMATE' if frame.measurement_class == 'unverified_a4_provisional' else 'TOP-OBLIQUE / PLANAR LENGTH' if frame.measurement_class == 'top_oblique_verified_paper' else None
     paper = draw_paper(source, quad, status) if source is not None else None
@@ -1302,11 +1518,13 @@ def stage_sheet(frame, stages, arch=None):
         result_text += ' (EST.)'
     if frame.kind == 'side':
         prediction = arch.get('overlay') if arch else None
-        extra_text = 'YOLO: ' + (arch.get('label', 'none') if arch else 'unavailable'); extra = prediction
+        extra_text = 'YOLO: ' + (str(arch.get('label') or arch.get('status', 'none')) if arch else 'not selected / unavailable'); extra = prediction
     else:
         extra_text = 'RESULT: ' + result_text; extra = np.full((225, 360, 3), (244, 249, 246), np.uint8)
         cv2.putText(extra, 'FOOT WIDTH', (36, 74), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (36, 93, 61), 2, cv2.LINE_AA)
         cv2.putText(extra, result_text, (35, 135), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (34, 74, 48), 2, cv2.LINE_AA)
+        top_text = f'LENGTH: {frame.top_length_mm:.2f} mm' if frame.top_length_mm is not None else 'LENGTH: NOT MEASURED'
+        cv2.putText(extra, top_text, (20, 185), cv2.FONT_HERSHEY_SIMPLEX, .65, (34, 74, 48), 2, cv2.LINE_AA)
     estimated = frame.measurement_class == 'unverified_a4_provisional'
     imgs = [panel(source, '01 ORIGINAL'), panel(paper, '02 A4 ESTIMATED' if estimated else '02 A4 CORNERS'), panel(rect, '03 HOMOGRAPHY'), panel(mask, '04 FOOT MASK'), panel(result, '05 MEASURE  ' + result_text), panel(extra, '06 ' + extra_text)]
     return cv2.vconcat([cv2.hconcat(imgs[:3]), cv2.hconcat(imgs[3:])])
@@ -1337,8 +1555,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='FootFrame: 단일 Python 파일, 강의 기반 발 측정')
     parser.add_argument('--top', nargs='+', type=Path, default=find_photos(ROOT / 'samples/top'))
     parser.add_argument('--side', nargs='+', type=Path, default=find_photos(ROOT / 'samples/side'))
-    parser.add_argument('--weights', type=Path, default=ROOT / 'models/arch_best.pt')
+    parser.add_argument('--weights', type=Path, default=next((p for p in (ROOT / 'models/arch_best.pt', ROOT / 'arch_best.pt', ROOT / 'best.pt', ROOT / 'models/best.pt') if p.is_file()), ROOT / 'models/arch_best.pt'))
     parser.add_argument('--output', type=Path, default=ROOT / 'results')
+    parser.add_argument('--arch-side-indices', nargs='+', type=int, default=None, help='YOLO에 사용할 측면 사진 번호 (1부터 시작, 미지정 시 전체)')
     parser.add_argument('--no-arch', action='store_true', help='YOLO 제외')
     parser.add_argument('--no-display', action='store_true', help='창을 열지 않고 파일만 저장')
     parser.add_argument('--validate', action='store_true', help='느린 A4 모서리 오차 전파 및 가림 민감도 시험')
@@ -1346,6 +1565,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if len(args.top) < 2 or len(args.side) < 2:
         parser.error('위쪽·측면 사진을 각각 최소 2장 입력해야 합니다.')
+    if args.arch_side_indices is not None and (len(set(args.arch_side_indices)) != len(args.arch_side_indices) or any(i < 1 or i > len(args.side) for i in args.arch_side_indices)):
+        parser.error('--arch-side-indices에는 중복 없는 유효한 측면 사진 번호를 입력하세요.')
     out = args.output
     out.mkdir(parents=True, exist_ok=True); tops = [resize_image(read_image(p)) for p in args.top]
     sides = [resize_image(read_image(p)) for p in args.side]; stage_cache = {}
@@ -1367,9 +1588,19 @@ def main(argv=None):
                 continue
             impact = corner_error_propagation(original, frame.paper_corners, frame.kind)
             frame.endpoint_info = {**(frame.endpoint_info or {}), 'corner_error_propagation': impact}
-    arch = {'status': 'disabled', 'observations': []} if args.no_arch else analyze_arch(sides, args.weights)
+    arch = {'status': 'disabled', 'observations': []} if args.no_arch else analyze_arch(sides, args.weights, args.arch_side_indices)
+    arch['selected_view_ids'] = [f'side-{i}' for i in (args.arch_side_indices if args.arch_side_indices is not None else range(1, len(sides)+1))] if not args.no_arch else []
     print(f"YOLO: {arch['status']}")
     predictions = {o['view_id']: o for o in arch.get('observations', [])}; paths = []
+    # 위 사진 발 윤곽을 A4 평면(1 mm/px, 뒤꿈치 변 기준)으로 저장 -> run_all.py 가 3D 발 점군을 깎는 데 사용
+    for frame in frames:
+        cache = stage_cache.get(frame.view_id, {})
+        if frame.kind != 'top' or cache.get('mask') is None or cache.get('quad') is None:
+            continue
+        outline = a4_outline_mask(cache['mask'], cache['quad'])
+        if outline is not None:
+            frame.a4_outline_mask = f'{frame.view_id}_a4_mask.png'
+            save_image(out / frame.a4_outline_mask, outline)
     for frame in frames:
         result = stage_sheet(frame, stage_cache.get(frame.view_id, {}), predictions.get(frame.view_id))
         path = out / f'{frame.view_id}.jpg'; save_image(path, result); paths.append(path)
@@ -1382,13 +1613,14 @@ def main(argv=None):
     top_frames = [f for f in frames if f.kind == 'top']
     # The summary grows with the number of input photos instead of stopping at four.
     columns, column_width, row_height = 2, 505, 43
-    all_rows = [('TOP / WIDTH', top_frames), ('SIDE / LENGTH', side_frames)]
+    all_rows = [('TOP / WIDTH + LENGTH', top_frames), ('SIDE / ARCH ONLY', side_frames)]
     summary_height = 315 + sum(36 + ((len(group) + columns - 1) // columns) * row_height for _, group in all_rows) + 25
     summary = np.full((max(420, summary_height), 1050, 3), (249, 251, 249), np.uint8)
     cv2.putText(summary, 'FootFrame | Measurement Results', (22, 58), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (26, 89, 50), 2, cv2.LINE_AA)
     for y, label, val in [(127, 'LENGTH', length), (207, 'WIDTH', width)]:
         value = f'{val:.2f} mm' if val is not None else 'ON HOLD'
         cv2.putText(summary, f'{label}: {value}', (38, y), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (28, 63, 42), 2, cv2.LINE_AA)
+    cv2.putText(summary, 'LENGTH SOURCE: ' + fusion['length']['source'], (38, 165), cv2.FONT_HERSHEY_SIMPLEX, .55, (28, 63, 42), 1, cv2.LINE_AA)
     cv2.putText(summary, 'YOLO ARCH: ' + str(arch.get('label') or arch['status']), (38, 277), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (26, 89, 50), 2, cv2.LINE_AA)
     y_start = 320
     for title, group in all_rows:
@@ -1397,7 +1629,14 @@ def main(argv=None):
         for i, f in enumerate(group):
             y = y_start + (i // columns) * row_height
             x = 35 + (i % columns) * column_width
+            if f.kind == 'side':
+                pred = predictions.get(f.view_id, {})
+                label = pred.get('label') or pred.get('status') or ('unavailable' if f.view_id in arch['selected_view_ids'] else 'not selected')
+                cv2.putText(summary, f'{f.view_id}: YOLO {label}', (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.44, (50, 85, 65), 1, cv2.LINE_AA)
+                continue
             val = f'{f.mm:.2f}mm' if f.mm is not None else 'NO RESULT'
+            if f.kind == 'top' and f.top_length_mm is not None:
+                val += f' L:{f.top_length_mm:.2f}mm'
             suffix = 'ESTIMATE / NOT FUSED' if f.measurement_class in ('unverified_a4_provisional', 'extrapolated_bottom_edge_provisional') else 'TOP-OBLIQUE' if f.measurement_class == 'top_oblique_verified_paper' else 'VERIFIED'
             cv2.putText(summary, f'{f.view_id}: {val}  {suffix}', (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.44, (50, 85, 65), 1, cv2.LINE_AA)
         y_start += ((len(group) + columns - 1) // columns) * row_height

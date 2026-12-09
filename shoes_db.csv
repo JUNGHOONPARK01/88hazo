@@ -1,4 +1,4 @@
-﻿id,situation,track,brand,model,width_grade,std_width_260,len_offset_mm,upper_flex,min_size,max_size,best_arch,popularity,price_krw,data_source,desc
+id,situation,track,brand,model,width_grade,std_width_260,len_offset_mm,upper_flex,min_size,max_size,best_arch,popularity,price_krw,data_source,desc
 101,daily,popular,Nike,Air Force 1 '07,D,102,0,low,200,320,일반 아치|높은 아치,98,139000,조원 실측 및 KS 규격,내부 공간이 무난한 대표 데일리 스니커즈이나 천연가죽 갑피가 단단함
 102,daily,popular,Nike,Dunk Low Retro,D,100.5,5,low,200,320,일반 아치,95,139000,RunRepeat Lab 및 KS 규격,에어포스 1보다 발등이 낮고 앞코가 좁게 설계된 로우탑 스니커즈
 103,daily,popular,New Balance,530 (MR530SG),E,103.5,0,high,200,310,일반 아치|낮은 아치,98,119000,조원 실측 및 KS 규격,유연한 오픈 메쉬 갑피를 사용해 발볼 압박이 적고 통기성이 우수함

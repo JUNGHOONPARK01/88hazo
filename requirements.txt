@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+scipy
+opencv-python>=4.8,<5
+matplotlib
+open3d
+ultralytics>=8.3.100,<9
+# 영상 3D 복원 (NVIDIA GPU 필요). Colab 노트북은 별도 환경에 자동 설치합니다.
+pycolmap-cuda12==4.2.1
